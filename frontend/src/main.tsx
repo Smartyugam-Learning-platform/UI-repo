@@ -12,6 +12,7 @@ import { MotionConfig } from "framer-motion";
 import { Provider, useSession } from "./store/local";
 import { pages } from "./data/catalog";
 import { homeFor } from "./services/auth";
+import { Landing } from "./features/Landing";
 import { Onboarding } from "./features/Public";
 import { studentRoutes } from "./features/students/routes";
 import { Shell } from "./components/Shell";
@@ -20,6 +21,7 @@ import "./styles/public.css";
 import "./styles/workspace.css";
 import "./styles/themes.css";
 import "./styles/dashboards.css";
+import "./styles/landing.css";
 
 function Workspace() {
   const { classId, page = "home" } = useParams();
@@ -50,25 +52,31 @@ function Workspace() {
 
 function App() {
   const { profile, values } = useSession();
-  const { pathname } = useLocation();
-  const home = profile ? homeFor(profile) : "/signin";
+  const { pathname, hash } = useLocation();
+  const home = profile ? homeFor(profile) : "/";
   useEffect(() => {
     const page = pathname.split("/").at(-1) || "";
-    const title = Object.hasOwn(pages.explorers, page)
-      ? pages.explorers[page]
-      : page === "signin"
-        ? "Sign in"
-        : "Sign up";
+    let title = "Sign up";
+    if (pathname === "/") title = "LearnPlay AI";
+    else if (page === "signin") title = "Sign in";
+    else if (Object.hasOwn(pages.explorers, page))
+      title = pages.explorers[page];
     document.title = title + " · Little Explorers";
-    window.scrollTo(0, 0);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
     window.speechSynthesis?.cancel();
-  }, [pathname]);
+  }, [pathname, hash]);
   return (
     <MotionConfig reducedMotion={values.reducedMotion ? "always" : "user"}>
       <a className="skip" href="#main">
         Skip to content
       </a>
       <Routes>
+        <Route
+          path="/"
+          element={profile ? <Navigate to={home} replace /> : <Landing />}
+        />
         <Route path="/signin" element={<Onboarding sign />} />
         <Route path="/register" element={<Onboarding />} />
         <Route path="/onboarding/:step" element={<Onboarding />} />

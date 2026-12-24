@@ -207,6 +207,17 @@
 .onboarding .nav-wrap > a:last-child {
   font-weight: 600;
 }
+.onboarding .back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+.onboarding .back-home:hover {
+  text-decoration: underline;
+}
 @media (max-width: 480px) {
   .onboarding .nav-wrap .brand {
     font-size: 18px;

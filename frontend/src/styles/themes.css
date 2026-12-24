@@ -1,4 +1,5 @@
 /* Core colours are inherited by forms, menus, charts and the tool guide. */
+.public,
 .onboarding {
   --paper: #f5f5ff;
   --ink: #282651;
@@ -37,14 +38,14 @@
     color-mix(in srgb, var(--paper) 63%, white)
   );
 }
-:is(.onboarding, .shell) .btn:not(.secondary):hover {
+:is(.public, .onboarding, .shell) .btn:not(.secondary):hover {
   background: color-mix(in srgb, var(--green) 76%, black);
 }
 :is(.onboarding, .shell)
   :is(.btn.secondary, .chip, .icon, .record):is(a, button):hover {
   background: color-mix(in srgb, var(--green) 12%, white);
 }
-:is(.onboarding, .shell) :is(.kicker, .text-button),
+:is(.public, .onboarding, .shell) :is(.kicker, .text-button),
 .shell .record > i:first-child {
   color: var(--green);
 }
@@ -70,13 +71,13 @@
 :is(.onboarding, .shell) progress::-moz-progress-bar {
   background: var(--hue, var(--green));
 }
-:is(.onboarding, .shell) .bookmark-logo {
+:is(.public, .onboarding, .shell) .bookmark-logo {
   background: var(--green);
 }
-:is(.onboarding, .shell) .bookmark-logo b:first-child {
+:is(.public, .onboarding, .shell) .bookmark-logo b:first-child {
   background: var(--pop, #ffd659);
 }
-:is(.onboarding, .shell) .brand > span:last-child {
+:is(.public, .onboarding, .shell) .brand > span:last-child {
   background: var(--pop, #ffda69);
   border: 0;
   color: var(--ink);

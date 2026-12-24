@@ -1,5 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  Navigate,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import { Art } from "../art/Art";
 import { Brand, DictSelect, I } from "../components/ui";
 import { GoogleAuthButton } from "../components/GoogleAuthButton";
@@ -36,13 +42,15 @@ function pathFor(index: number) {
 export function Onboarding({ sign = false }: { sign?: boolean }) {
   const navigate = useNavigate();
   const { step = "register" } = useParams();
+  const [query] = useSearchParams();
+  const requestedClass = classes.find((c) => c.id === query.get("class"));
   const index = steps.indexOf(step);
   const { enter, profile, set, notice } = useSession();
   const [students] = useState(listStudents);
   const [selected, pick] = useState(students[0].id);
   const [draft, save] = useState<Registration>({
     name: "",
-    grade: "LKG",
+    grade: requestedClass?.grade ?? "LKG",
     board: boardNames[0],
     preference: preferences[0],
   });
@@ -113,6 +121,9 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
           <h2>Your next discovery awaits.</h2>
         </aside>
         <form className="panel onboard-form" onSubmit={submit}>
+          <Link className="back-home" to="/">
+            <I n="arrow-left" /> Back to home
+          </Link>
           <div className="kicker">
             {sign
               ? "LITTLE EXPLORERS · LKG TO CLASS 5"
@@ -163,6 +174,8 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
           ) : index === 0 ? (
             <>
               <p>
+                {requestedClass &&
+                  "Signing up for " + requestedClass.displayName + ". "}
                 Use a nickname for this demo. Progress stays in this browser.
               </p>
               <label>

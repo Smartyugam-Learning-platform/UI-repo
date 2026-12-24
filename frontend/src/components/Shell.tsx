@@ -1,4 +1,10 @@
-import { createContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  startTransition,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { worlds, pages, gradeName, type World } from "../data/catalog";
 import { useStore, useLocal } from "../store/local";
@@ -53,6 +59,13 @@ export function Shell({
   }, [loc.pathname]);
   function openTools() {
     M(true);
+  }
+  function leaveWorkspace(destination: "/" | "/signin") {
+    // Apply the route change and the signed-out state together.
+    startTransition(() => {
+      logout();
+      go(destination, { replace: true });
+    });
   }
   function closeMenu() {
     M(false);
@@ -254,15 +267,17 @@ export function Shell({
           <p>
             {profile.name} · {gradeName(profile.grade)} · {profile.board}
           </p>
-          <button
-            className="btn"
-            onClick={() => {
-              logout();
-              go("/signin", { replace: true });
-            }}
-          >
-            Sign out or switch profile
-          </button>
+          <div className="actions">
+            <button className="btn" onClick={() => leaveWorkspace("/")}>
+              Sign out
+            </button>
+            <button
+              className="btn secondary"
+              onClick={() => leaveWorkspace("/signin")}
+            >
+              Switch profile
+            </button>
+          </div>
         </Modal>
       )}
       {prefs && (
@@ -297,10 +312,11 @@ export function Shell({
             <button
               className="btn"
               onClick={() => {
-                reset();
-                C(false);
-                notice("Demo reset.");
-                go("/");
+                startTransition(() => {
+                  reset();
+                  notice("Demo reset.");
+                  go("/", { replace: true });
+                });
               }}
             >
               Reset demo
