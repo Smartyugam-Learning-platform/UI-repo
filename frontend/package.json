@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src lkg-to-5"
+    "lint": "eslint src lkg-to-5 classes-6-to-8"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.2.6",

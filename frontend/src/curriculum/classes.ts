@@ -5,5 +5,19 @@ import { config as class2 } from "../../lkg-to-5/class-02/class.config";
 import { config as class3 } from "../../lkg-to-5/class-03/class.config";
 import { config as class4 } from "../../lkg-to-5/class-04/class.config";
 import { config as class5 } from "../../lkg-to-5/class-05/class.config";
+import { config as class6 } from "../../classes-6-to-8/class-06/class.config";
+import { config as class7 } from "../../classes-6-to-8/class-07/class.config";
+import { config as class8 } from "../../classes-6-to-8/class-08/class.config";
 
-export const classes = [lkg, ukg, class1, class2, class3, class4, class5];
+export const classes = [
+  lkg,
+  ukg,
+  class1,
+  class2,
+  class3,
+  class4,
+  class5,
+  class6,
+  class7,
+  class8,
+];

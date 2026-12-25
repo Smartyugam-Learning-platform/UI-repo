@@ -7,6 +7,9 @@ import { routes as class2 } from "../../../lkg-to-5/class-02/routes";
 import { routes as class3 } from "../../../lkg-to-5/class-03/routes";
 import { routes as class4 } from "../../../lkg-to-5/class-04/routes";
 import { routes as class5 } from "../../../lkg-to-5/class-05/routes";
+import { routes as class6 } from "../../../classes-6-to-8/class-06/routes";
+import { routes as class7 } from "../../../classes-6-to-8/class-07/routes";
+import { routes as class8 } from "../../../classes-6-to-8/class-08/routes";
 
 type ClassRoutes = {
   config: ClassConfig;
@@ -20,4 +23,7 @@ export const studentRoutes: ClassRoutes[] = [
   class3,
   class4,
   class5,
+  class6,
+  class7,
+  class8,
 ];

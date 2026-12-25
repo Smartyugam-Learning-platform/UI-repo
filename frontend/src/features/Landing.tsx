@@ -1,3 +1,4 @@
+import { Momo } from "../art/Momo";
 import { Link } from "react-router-dom";
 import { Art } from "../art/Art";
 import { GardenBackdrop } from "../art/GardenBackdrop";
@@ -36,13 +37,13 @@ const activities = [
 const faq = [
   [
     "Which classes and boards are available?",
-    "Little Explorers covers LKG, UKG and Classes 1 to 5. Choose " +
+    "Little Explorers covers LKG to Class 5. Discovery Studio covers Classes 6 to 8. Choose " +
       boardNames.join(" or ") +
       " during signup.",
   ],
   [
     "Can I try a lesson before I sign up?",
-    "Yes. Select Log in and choose a demo student to explore their learning village.",
+    "Yes. Select Log in and choose a demo student to explore their class dashboard.",
   ],
   [
     "How do I return to my class?",
@@ -93,7 +94,7 @@ function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <div className="hero-tag">
-            <I n="stars" /> LKG TO CLASS 5
+            <I n="stars" /> LKG TO CLASS 8
           </div>
           <h1>
             Learning is an
@@ -101,8 +102,7 @@ function Hero() {
             <em>adventure.</em>
           </h1>
           <p>
-            Read a story with Momo, explore the visual playground and build a
-            castle as you learn.
+            Read stories, try experiments and practise new skills with Momo.
           </p>
           <div className="actions">
             <Btn to="/register">
@@ -139,25 +139,56 @@ function Hero() {
 
 function Classes() {
   return (
-    <section className="wrap class-picker" id="worlds">
-      <Art kind="explorers" label="Momo waving in the garden" />
-      <div>
-        <div className="kicker">
-          <span className="dash" /> LITTLE EXPLORERS
+    <div id="worlds">
+      <section className="wrap class-picker">
+        <Art kind="explorers" label="Momo waving in the garden" />
+        <div>
+          <div className="kicker">
+            <span className="dash" /> LITTLE EXPLORERS
+          </div>
+          <h2>
+            LKG to Class 5<span className="gold">.</span>
+          </h2>
+          <p>
+            Pick a class to start signing up. You can change it during setup.
+          </p>
+          <div className="class-links">
+            {classes
+              .filter((c) => c.world === "explorers")
+              .map(({ id, displayName }) => (
+                <Link key={id} to={"/register?class=" + id} className="chip">
+                  {displayName} <I n="arrow-up-right" />
+                </Link>
+              ))}
+          </div>
         </div>
-        <h2>
-          Choose your class<span className="gold">.</span>
-        </h2>
-        <p>Pick a class to start signing up. You can change it during setup.</p>
-        <div className="class-links">
-          {classes.map(({ id, displayName }) => (
-            <Link key={id} to={"/register?class=" + id} className="chip">
-              {displayName} <I n="arrow-up-right" />
-            </Link>
-          ))}
+      </section>
+      <section className="wrap class-picker discovery-picker">
+        <Momo variant="discovery" mood="greeting" />
+        <div>
+          <div className="kicker">
+            <span className="dash" /> DISCOVERY STUDIO
+          </div>
+          <h2>
+            Classes 6 to 8<span className="gold">.</span>
+          </h2>
+          <p>
+            Ask Momo about a lesson, try a visual experiment and practise at
+            your own pace.
+          </p>
+          <div className="class-links">
+            {classes
+              .filter((c) => c.world === "discovery")
+              .map(({ id, displayName }) => (
+                <Link key={id} to={"/register?class=" + id} className="chip">
+                  {displayName}
+                  <I n="arrow-up-right" />
+                </Link>
+              ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 

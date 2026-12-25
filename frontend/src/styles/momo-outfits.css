@@ -1,0 +1,119 @@
+/* The jackets and sleeves share Momo's moving torso and arm joints. */
+.momo[data-variant="discovery"] .m-torso {
+  top: 46%;
+  height: 42%;
+  border-radius: 42% 42% 24% 24%;
+  border: 0;
+  box-shadow: inset -2cqw -1.2cqw 2.6cqw #0d163139;
+}
+.momo[data-variant="discovery"] .m-arm {
+  top: 55%;
+  height: 30%;
+}
+.momo[data-variant="discovery"] .m-arm::after {
+  content: "";
+  position: absolute;
+  inset: -6% -6% 34%;
+  border-radius: 50% 50% 22% 22%;
+  background: var(--sleeve);
+  box-shadow: inset -1.6cqw 0 2cqw #12295536;
+}
+.momo[data-variant="discovery"] .m-leg {
+  height: 24%;
+  top: 73%;
+  background: linear-gradient(100deg, #203558, #3c5883 60%, #263d65);
+  border-bottom: 1.7cqw solid #fff;
+}
+.momo[data-variant="discovery"] .m-leg i {
+  background: linear-gradient(#ffffff50 0 25%, transparent 25%), var(--shoe);
+  inset: auto -6% 0 -6%;
+  width: auto;
+  height: 33%;
+  border-radius: 55% 55% 15% 15%;
+}
+
+/* Discovery Studio */
+.momo[data-variant="discovery"] {
+  --sleeve: linear-gradient(
+    #fff8e3 0 70%,
+    #086862 70% 79%,
+    #c8fa70 79% 87%,
+    #086862 87%
+  );
+  --shoe: #0c706a;
+}
+.momo[data-variant="discovery"] .m-head {
+  left: 10%;
+  width: 81%;
+  height: 52%;
+}
+.momo[data-variant="discovery"] .m-torso {
+  background: linear-gradient(
+    #086b67,
+    #11a28c 48%,
+    #06746f 85%,
+    #08474a 85% 90%,
+    #baf66c 90% 95%,
+    #08474a 95%
+  );
+}
+.m-placket {
+  inset: 20% 45% 0;
+  border-radius: 3cqw;
+  background:
+    radial-gradient(circle, #fff8d8 0 24%, transparent 27%) center / 100% 25%,
+    #0a595a;
+}
+.m-patch {
+  left: 19%;
+  top: 42%;
+  width: 20%;
+  height: 23%;
+  background: #d8ff78;
+  clip-path: polygon(44% 0, 100% 0, 61% 38%, 98% 38%, 18% 100%, 36% 57%, 0 57%);
+}
+.m-cap {
+  width: 59%;
+  height: 37%;
+  top: -7%;
+  left: 20%;
+  border-radius: 66% 57% 15% 19% / 100% 100% 12% 20%;
+  background: linear-gradient(100deg, #13b59d, #09837e 67%, #05545e);
+  box-shadow:
+    inset -7cqw 0 0 #074b5859,
+    0 1.2cqw 0 #35265a28;
+  transform: rotate(-9deg);
+}
+.m-cap::before,
+.m-cap::after,
+.m-cap i::after {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+}
+.m-cap::before {
+  inset: -7% 42% 97%;
+  background: #07575a;
+}
+.m-cap::after {
+  left: -24%;
+  width: 105%;
+  height: 24%;
+  bottom: -8%;
+  background: #09565b;
+  box-shadow:
+    inset 0 1.4cqw #0d6969,
+    0 0.85cqw #b9f956;
+}
+.m-cap i {
+  inset: 13% 46% 20% 28%;
+  border-radius: 50%;
+  background: #d6fc67;
+  box-shadow: 0 0.6cqw #094c69;
+}
+.m-cap i::after {
+  inset: 17% 20% 23% 29%;
+  background: #06665d;
+  border-radius: 90% 5% 90% 10%;
+  transform: rotate(12deg);
+}

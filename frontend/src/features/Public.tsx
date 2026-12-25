@@ -126,7 +126,7 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
           </Link>
           <div className="kicker">
             {sign
-              ? "LITTLE EXPLORERS · LKG TO CLASS 5"
+              ? "STUDENT LOGIN · LKG TO CLASS 8"
               : "GETTING STARTED · STEP " + (index + 1) + " OF " + steps.length}
           </div>
           {!sign && (
@@ -159,7 +159,7 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
             ))}
           {sign ? (
             <>
-              <p>Choose a local demo profile to enter your learning village.</p>
+              <p>Choose a local demo profile to open your class dashboard.</p>
               <label>
                 Student profile
                 <select value={selected} onChange={(e) => pick(e.target.value)}>
@@ -234,7 +234,9 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
               {sign
                 ? "Sign in"
                 : index === steps.length - 1
-                  ? "Enter my village"
+                  ? Number(draft.grade) >= 6
+                    ? "Open my dashboard"
+                    : "Enter my village"
                   : "Continue"}{" "}
               <I n="arrow-right" />
             </button>

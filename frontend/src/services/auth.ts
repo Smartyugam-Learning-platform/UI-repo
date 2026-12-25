@@ -1,5 +1,5 @@
 import { classes } from "../curriculum/classes";
-import type { Grade } from "../curriculum/config";
+import { worldForGrade, type Grade } from "../curriculum/config";
 import { demos, boardNames } from "../data/catalog";
 
 export type Profile = {
@@ -7,7 +7,7 @@ export type Profile = {
   name: string;
   grade: Grade;
   board: string;
-  world: "explorers";
+  world: "explorers" | "discovery";
 };
 export type Registration = Pick<Profile, "name" | "grade" | "board"> & {
   preference: string;
@@ -32,12 +32,21 @@ export function classFor(profile: Profile) {
 export function homeFor(profile: Profile) {
   const config = classFor(profile);
   if (!config) throw new Error("Unsupported class.");
-  return "/explorers/" + config.id + "/home";
+  return "/" + config.world + "/" + config.id + "/home";
 }
 
 // Local demo only. Replace these operations with the team's session API.
 export function demoProfiles(): Profile[] {
-  return demos.map((d) => ({ ...d, board: boardNames[0] }));
+  return [
+    ...demos,
+    ...(
+      [
+        { id: "class6", name: "Aarav", grade: "6" },
+        { id: "class7", name: "Meera", grade: "7" },
+        { id: "class8", name: "Isha", grade: "8" },
+      ] as const
+    ).map((d) => ({ ...d, world: worldForGrade(d.grade) })),
+  ].map((d) => ({ ...d, board: boardNames[0] }));
 }
 
 function students(includeGoogle: boolean) {
@@ -45,9 +54,9 @@ function students(includeGoogle: boolean) {
     const accounts = directory();
     const linked = new Set(Object.values(accounts.google));
     return [
-      ...accounts.students.filter(
-        (s) => classFor(s) && (includeGoogle || !linked.has(s.id)),
-      ),
+      ...accounts.students
+        .map((s) => ({ ...s, world: worldForGrade(s.grade) }))
+        .filter((s) => classFor(s) && (includeGoogle || !linked.has(s.id))),
       ...demoProfiles(),
     ];
   } catch {
@@ -90,7 +99,7 @@ export function signUp(
     name: name.trim(),
     grade,
     board,
-    world: "explorers",
+    world: worldForGrade(grade),
   };
   if (
     !classFor(profile) ||

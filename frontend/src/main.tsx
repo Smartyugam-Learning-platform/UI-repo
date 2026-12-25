@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { Studio, titles } from "../classes-6-to-8/shared/Studio";
+import { startTransition, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BrowserRouter,
@@ -6,6 +7,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useNavigate,
   useParams,
 } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
@@ -25,12 +27,14 @@ import "./styles/landing.css";
 
 function Workspace() {
   const { classId, page = "home" } = useParams();
-  const { search, hash } = useLocation();
-  const { profile } = useSession();
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const { profile, logout } = useSession();
   if (!profile) return <Navigate to="/signin" replace />;
   const entry = studentRoutes.find((r) => r.config.grade === profile.grade);
   if (!entry) return <Navigate to="/signin" replace />;
   if (
+    pathname.split("/")[1] !== entry.config.world ||
     !Object.hasOwn(entry.pages, page) ||
     (classId && classId !== entry.config.id)
   )
@@ -39,10 +43,34 @@ function Workspace() {
     return (
       <Navigate
         replace
-        to={"/explorers/" + entry.config.id + "/" + page + search + hash}
+        to={
+          "/" +
+          entry.config.world +
+          "/" +
+          entry.config.id +
+          "/" +
+          page +
+          search +
+          hash
+        }
       />
     );
   const Page = entry.pages[page];
+  if (profile.world === "discovery")
+    return (
+      <Studio
+        key={profile.id + profile.grade + profile.board}
+        page={page}
+        onExit={() =>
+          startTransition(() => {
+            logout();
+            navigate("/", { replace: true });
+          })
+        }
+      >
+        <Page />
+      </Studio>
+    );
   return (
     <Shell key={profile.id} w={profile.world} p={page}>
       <Page />
@@ -59,9 +87,11 @@ function App() {
     let title = "Sign up";
     if (pathname === "/") title = "LearnPlay AI";
     else if (page === "signin") title = "Sign in";
+    else if (pathname.startsWith("/discovery/"))
+      title = titles[page] ?? "Discovery Studio";
     else if (Object.hasOwn(pages.explorers, page))
       title = pages.explorers[page];
-    document.title = title + " · Little Explorers";
+    document.title = title + " · Smartyugam";
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
@@ -82,6 +112,8 @@ function App() {
         <Route path="/onboarding/:step" element={<Onboarding />} />
         <Route path="/login" element={<Navigate to="/signin" replace />} />
         <Route path="/signup" element={<Navigate to="/register" replace />} />
+        <Route path="/discovery/:classId/:page" element={<Workspace />} />
+        <Route path="/discovery/:page" element={<Workspace />} />
         <Route path="/explorers/:classId/:page" element={<Workspace />} />
         <Route path="/explorers/:page" element={<Workspace />} />
         <Route path="*" element={<Navigate to={home} replace />} />

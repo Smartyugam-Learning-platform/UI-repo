@@ -702,3 +702,16 @@ body:has(.momo-intro[open]) {
     font-size: 12px;
   }
 }
+
+.discovery-picker {
+  border-block-start: 1px solid var(--line);
+}
+.discovery-picker .momo {
+  max-width: 265px;
+  justify-self: center;
+  background: radial-gradient(
+    ellipse closest-side,
+    #dcfaf2 95%,
+    transparent 96%
+  );
+}

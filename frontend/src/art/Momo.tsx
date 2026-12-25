@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { StudentWorld } from "../data/catalog";
 import "../styles/momo.css";
+import "../styles/momo-outfits.css";
 export type Mood =
   | "idle"
   | "greeting"
@@ -12,8 +13,9 @@ export type Mood =
   | "celebrating"
   | "encouraging"
   | "resting";
-const descriptions: Record<StudentWorld, string> = {
+const descriptions: Record<StudentWorld | "discovery", string> = {
   explorers: "Momo the elephant explorer",
+  discovery: "Momo in a teal varsity jacket and baseball cap",
 };
 /** Only real DOM parts live inside the character. Joint origins are defined in momo.css. */
 export function Momo({
@@ -23,7 +25,7 @@ export function Momo({
   className = "",
 }: {
   mood?: Mood;
-  variant?: StudentWorld;
+  variant?: StudentWorld | "discovery";
   label?: string;
   className?: string;
 }) {
@@ -68,9 +70,18 @@ export function Momo({
           <i />
         </span>
         <span className="m-torso">
-          <i className="m-belly" />
-          <i className="m-strap" />
-          <i className="m-pocket" />
+          {variant === "explorers" ? (
+            <>
+              <i className="m-belly" />
+              <i className="m-strap" />
+              <i className="m-pocket" />
+            </>
+          ) : (
+            <>
+              <i className="m-placket" />
+              <i className="m-patch" />
+            </>
+          )}
         </span>
         <span className="m-arm m-arm-left">
           <i className="m-hand" />
@@ -108,7 +119,7 @@ export function Momo({
               <b />
             </i>
           </span>
-          <span className="m-hat">
+          <span className={variant === "discovery" ? "m-cap" : "m-hat"}>
             <i />
           </span>
         </span>
