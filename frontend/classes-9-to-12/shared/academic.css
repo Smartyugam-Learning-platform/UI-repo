@@ -1,0 +1,1319 @@
+.cell-diagram {
+  position: relative;
+  max-width: 450px;
+  height: 235px;
+  border: 9px solid #7f9f66;
+  border-radius: 26% 17% 25% 12%;
+  background: #d8eaca;
+  box-shadow: inset 0 0 0 4px #a0bd80;
+}
+.cell-vacuole,
+.cell-nucleus,
+.chloroplast {
+  position: absolute;
+  border-radius: 50%;
+}
+.cell-vacuole {
+  width: 52%;
+  height: 61%;
+  background: #a4d1cc;
+  left: 31%;
+  top: 20%;
+  border: 3px solid #82b6b0;
+}
+.cell-nucleus {
+  width: 59px;
+  height: 55px;
+  left: 9%;
+  top: 41%;
+  background: #a99abf;
+  border: 8px solid #c8b4d4;
+}
+.chloroplast {
+  width: 51px;
+  height: 23px;
+  background: repeating-linear-gradient(90deg, #86aa70 0 5px, #5e8c5c 5px 8px);
+  transform: rotate(-22deg);
+}
+.chloroplast.one {
+  left: 21%;
+  top: 15%;
+}
+.chloroplast.two {
+  right: 12%;
+  bottom: 6%;
+}
+.cell-label {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #fffde8;
+  border: 2px solid #687f60;
+  font-weight: 700;
+}
+.cell-0 {
+  right: -3%;
+  top: 10%;
+}
+.cell-1 {
+  left: 11%;
+  top: 42%;
+}
+.cell-2 {
+  left: 24%;
+  top: 10%;
+}
+.cell-3 {
+  left: 50%;
+  top: 40%;
+}
+.geo-board {
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  background: #e8efde;
+  border-radius: 12px;
+}
+.geo-board > div {
+  background-color: #a7c6a1;
+  background-image:
+    linear-gradient(#6e9270 1px, transparent 1px),
+    linear-gradient(90deg, #6e9270 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid #628868;
+}
+.comic-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.comic-spread.vertical {
+  grid-template-columns: 1fr;
+}
+.comic-panel {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.comic-panel > div {
+  padding: 20px;
+}
+.comic-panel h2,
+.comic-panel p {
+  margin: 8px 0;
+}
+.comic-panel small {
+  font-weight: 700;
+}
+.comic-panel .chip {
+  margin-top: 10px;
+}
+@media (max-width: 760px) {
+  .comic-spread {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shell.academic.scholar {
+  --paper: #f4f5f8;
+  --ink: #18202d;
+  --body: #465165;
+  --navy: #202c46;
+  --hue: #4659b5;
+  --green: #4053ad;
+  --highlight: #c39a50;
+  --tint: #e8ecff;
+  --line: #d7dce6;
+  --chart-alt: #586bba;
+  --radius: 12px;
+  --control: 7px;
+  --shadow: 0 3px 8px #202c4608;
+}
+.shell.academic {
+  --pop: var(--highlight);
+  --focus: var(--green);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 16px/1.5 "DM Sans",
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.shell.academic
+  :is(h1, h2, h3, .brand, .btn, .reading, .formula, .metric strong) {
+  font-family: inherit;
+}
+.shell.academic h1 {
+  font-size: clamp(28px, 2.35vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.shell.academic h2 {
+  font-size: clamp(20px, 1.55vw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.shell.academic h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.shell.academic :is(small, .record small, figcaption, .crumb) {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--body);
+}
+.shell.academic :is(.kicker, .study-label) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.academic :is(label, summary, .text-button) {
+  font-weight: 600;
+  font-size: 15px;
+}
+.academic :is(input, textarea, select) {
+  font-size: 16px;
+}
+.academic .workspace-main {
+  max-width: 1440px;
+  animation: study-enter 0.22s ease-out;
+}
+.academic
+  :is(
+    .stack,
+    .row,
+    .tools,
+    .panel,
+    .tools > *,
+    .row > *,
+    .two-grid > *,
+    .home-column > *,
+    .study-home > *,
+    .discovery-focus > *,
+    .scholar-columns > *,
+    .lesson-grid > *,
+    .assessment-grid > *
+  ) {
+  min-width: 0;
+}
+.academic :is(input, select, textarea, button, .btn, .art) {
+  max-width: 100%;
+}
+.academic .sample-label {
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--body);
+}
+@media (min-width: 1051px) {
+  .shell.academic:not(.compact) {
+    --nav: 244px;
+  }
+}
+.shell.academic .sidebar {
+  background: var(--navy);
+  color: white;
+  border: 0;
+  padding-block: 21px 15px;
+  gap: 10px;
+}
+.shell.academic .sidebar .brand {
+  color: white;
+  margin-bottom: 14px;
+}
+.shell.academic .sidebar .bookmark-logo {
+  background: #ffffff21;
+}
+.shell.academic .sidebar .brand > span:last-child {
+  color: var(--ink);
+  background: var(--tint);
+}
+.shell.academic .sidebar nav {
+  gap: 15px;
+  scrollbar-color: #ffffff61 transparent;
+  scrollbar-width: thin;
+}
+.shell.academic .sidebar nav a,
+.shell.academic .sidebar > button {
+  color: #f6faf8;
+  font-size: 15px;
+  min-height: 40px;
+  line-height: 1.32;
+  font-weight: 500;
+  padding-block: 9px;
+  border-radius: var(--control);
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.shell.academic .sidebar nav a + a {
+  margin-top: 3px;
+}
+.shell.academic .sidebar .side-label {
+  color: color-mix(in srgb, var(--tint) 82%, var(--navy));
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.shell.academic .sidebar nav a:hover,
+.shell.academic .sidebar > button:hover {
+  background: #ffffff19;
+}
+.shell.academic .sidebar nav a.current {
+  background: var(--hue);
+  color: white;
+  font-weight: 700;
+  box-shadow: inset 3px 0 var(--highlight);
+}
+.shell.academic.discovery .sidebar nav a.current {
+  background: #226f5b;
+}
+.shell.academic .sidebar [data-tool="neet"]:not(.current) {
+  background: #ffffff12;
+  border: 1px solid #c39a5099;
+  font-weight: 600;
+}
+.shell.academic .sidebar [data-tool="neet"]:not(.current) i {
+  color: #f4d79a;
+}
+.shell.academic.compact .sidebar > button {
+  font-size: 0;
+}
+.shell.academic.compact .sidebar nav a {
+  padding-inline: 0;
+  justify-content: center;
+}
+.shell.academic .sidebar .guide-button {
+  background: #ffffff0c;
+  border-color: #ffffff47;
+}
+.shell.academic .sidebar :focus-visible {
+  outline-color: white;
+}
+.shell.academic .drawer-links a:is(.current, :hover) {
+  color: var(--green);
+  background: var(--tint);
+}
+.shell.academic .appbar {
+  background: white;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.shell.academic .appbar .workspace-name {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 19px;
+}
+.shell.academic .appbar .icon {
+  color: var(--navy);
+  background: transparent;
+}
+.shell.academic .appbar .avatar {
+  background: var(--navy);
+  color: white;
+}
+.shell.academic .appbar .notice-control b {
+  background: var(--green);
+}
+.shell.academic .appbar .guide-trigger {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  min-width: clamp(184px, 21vw, 320px);
+  color: var(--body);
+  font-weight: 500;
+}
+.shell.academic .guide-trigger:hover {
+  border-color: var(--green);
+}
+.shell.academic .page-guide {
+  margin-bottom: 18px;
+}
+.shell.academic .page-guide p {
+  color: var(--body);
+  font-size: 15px;
+}
+.shell.academic .page-guide .crumb {
+  color: var(--ink);
+  font-weight: 600;
+}
+.shell.academic .crumb a {
+  color: var(--green);
+}
+.shell.academic .profile-button small {
+  font-size: 13px;
+}
+.shell.academic .bottom-nav .current {
+  background: var(--green);
+  color: white;
+}
+
+.shell.academic
+  :is(
+    .panel,
+    .metric,
+    .comic-panel,
+    .result-banner,
+    .flashcard,
+    .formula,
+    .session-sheet
+  ) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.academic .panel {
+  padding: clamp(16px, 1.65vw, 24px);
+}
+.shell.academic
+  :is(
+    .btn,
+    .chip,
+    .guide-trigger,
+    .icon,
+    .choice,
+    .record,
+    .subject-symbol,
+    .bubble,
+    .mic,
+    input,
+    textarea,
+    select
+  ) {
+  border-radius: var(--control);
+  box-shadow: none;
+}
+.shell.academic :is(.btn, .chip) {
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 41px;
+}
+.shell.academic .btn:not(.secondary) {
+  background: var(--green);
+  color: white;
+}
+.shell.academic.scholar .btn:not(.secondary) {
+  background: var(--hue);
+}
+.shell.academic .btn:not(.secondary):hover {
+  background: var(--navy);
+}
+.shell.academic :is(.chip, .btn.secondary) {
+  background: white;
+  color: var(--green);
+  border: 1px solid color-mix(in srgb, var(--green) 34%, white);
+}
+.shell.academic
+  :is(
+    .chip.selected,
+    .record.selected,
+    .chip:hover,
+    .btn.secondary:hover,
+    .choice.selected
+  ) {
+  background: var(--tint);
+  color: var(--green);
+  border-color: var(--green);
+}
+.shell.academic :is(.record, .line-item, .task-card) {
+  border-color: var(--line);
+}
+.academic .record,
+.academic .choice {
+  font-weight: 500;
+}
+.academic .record:is(a, button):hover {
+  background: var(--tint);
+}
+.shell.academic :is(.reading, .chat-log, .flashcard strong) {
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.75;
+}
+.academic .reading {
+  max-width: 70ch;
+}
+.academic
+  :is(
+    .lesson-body,
+    .assessment-grid > article,
+    .lab-layout > .panel:last-child
+  ) {
+  align-self: start;
+}
+.shell.academic :is(.empty, .bubble, .answer-msg) {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--body);
+}
+.shell.academic
+  :is(
+    .feedback,
+    .formula,
+    .user-msg,
+    .timer,
+    .mic,
+    .result-banner,
+    .option-letter
+  ) {
+  background: var(--tint);
+  color: var(--ink);
+}
+.shell.academic .choice.selected .option-letter {
+  background: var(--green);
+  color: white;
+}
+.shell.academic .choice:disabled.selected,
+.shell.academic .chip:disabled {
+  opacity: 1;
+}
+.academic .tutor-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.8fr);
+  gap: 18px;
+}
+.academic .tutor-context {
+  align-self: start;
+  border-top: 4px solid var(--hue);
+}
+.academic .chat-form {
+  flex-wrap: wrap;
+}
+.academic .lesson-body .art,
+.academic .comic-panel .art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.academic .lesson-guide {
+  border-left: 4px solid var(--hue);
+  padding-left: 18px;
+}
+.academic .lesson-body .formula {
+  font-size: 19px;
+}
+.academic .result-banner {
+  padding: 22px;
+}
+.shell.academic .result-banner h2 {
+  font-size: 30px;
+  color: var(--navy);
+}
+.academic .calendar-grid .chip {
+  padding-inline: 2px;
+  min-width: 0;
+}
+.shell.academic .calendar-grid .chip.selected {
+  background: var(--green);
+  color: white;
+}
+.academic .metric-grid {
+  gap: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.shell.academic .metric-grid .metric {
+  border: 0;
+  box-shadow: none;
+  padding: 16px 22px;
+}
+.shell.academic .metric strong {
+  font-size: 26px;
+}
+.academic progress {
+  height: 8px;
+  accent-color: var(--green);
+}
+.academic progress::-webkit-progress-value {
+  transition: width 0.35s ease;
+}
+.academic .study-track {
+  display: block;
+  height: 7px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--tone, var(--green)) 14%, white);
+  border-radius: 10px;
+}
+.academic .study-track > span {
+  display: block;
+  height: 100%;
+  background: var(--tone, var(--hue));
+  transform-origin: left;
+  border-radius: inherit;
+}
+
+/* Subject colours persist from the dashboard through the library and course outline. */
+.academic [data-subject] {
+  --tone: #17634e;
+  --wash: #cdebdc;
+}
+.academic [data-subject="Physics"] {
+  --tone: #28589c;
+  --wash: #d9e8ff;
+}
+.academic [data-subject="Mathematics"] {
+  --tone: #5b419f;
+  --wash: #e8e0ff;
+}
+.academic [data-subject="English"] {
+  --tone: #924023;
+  --wash: #ffdfc7;
+}
+.academic [data-subject="Chemistry"] {
+  --tone: #863a70;
+  --wash: #f7dfef;
+}
+.academic [data-subject="Biology"] {
+  --tone: #146570;
+  --wash: #d4eff1;
+}
+.academic .subject-art {
+  display: block;
+  color: var(--tone);
+  pointer-events: none;
+  width: 100%;
+  height: auto;
+}
+.shell.academic .subject-panel {
+  position: relative;
+  border-top: 4px solid var(--tone);
+  transition: box-shadow 0.2s;
+}
+.academic .subject-panel .subject-art {
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  width: clamp(76px, 9vw, 128px);
+}
+.academic .subject-panel:has(.subject-art) :is(h2, small) {
+  padding-right: 28%;
+}
+.shell.academic
+  :is(
+    .subject-symbol,
+    .neet-subject .bi,
+    .suggestions .record > i:first-child
+  ) {
+  background: var(--wash);
+  color: var(--tone);
+  padding: 8px;
+  border-radius: 10px;
+}
+.shell.academic .subject-panel .btn.secondary {
+  background: var(--tone);
+  color: white;
+  border-color: var(--tone);
+}
+.shell.academic .subject-panel .btn.secondary:hover {
+  background: var(--navy);
+}
+.shell.academic [data-subject] progress::-webkit-progress-value {
+  background: var(--tone);
+}
+.shell.academic [data-subject] progress::-moz-progress-bar {
+  background: var(--tone);
+}
+.academic .subject-panel summary {
+  color: var(--tone);
+  background: var(--wash);
+  padding: 12px;
+  border-radius: var(--control);
+}
+.academic .subject-panel details h3 {
+  margin: 15px 6px 4px;
+}
+
+/* Daily study */
+.academic .study-home,
+.academic .home-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.academic .home-column {
+  align-content: start;
+}
+.academic .home-title {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.academic .home-title h1 {
+  margin-top: 4px;
+}
+.academic .section-title {
+  margin-bottom: 14px;
+  gap: 12px;
+}
+.academic .discovery-focus,
+.academic .discovery-lower {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.8fr) minmax(282px, 1fr);
+}
+.academic .discovery-lower {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.academic .lesson-plate {
+  color: white;
+  background: var(--navy);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  --focus: var(--highlight);
+}
+.academic .lesson-plate article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  padding: clamp(20px, 2vw, 30px);
+}
+.academic .lesson-plate .study-label {
+  color: var(--highlight);
+}
+.shell.academic .lesson-plate h2 {
+  font-size: clamp(25px, 2.15vw, 33px);
+  margin: 10px 0 5px;
+  line-height: 1.16;
+}
+.academic .lesson-plate p,
+.shell.academic .lesson-plate small {
+  color: #ecfaf4;
+}
+.academic .lesson-plate .study-track {
+  margin: 15px 0 5px;
+  background: #477666;
+  max-width: 275px;
+}
+.academic .lesson-plate .study-track > span {
+  background: var(--highlight);
+}
+.shell.academic .lesson-plate .btn {
+  background: var(--highlight);
+  color: var(--ink);
+  margin-top: 18px;
+}
+.shell.academic .lesson-plate .btn:hover {
+  background: #ffd381;
+}
+.academic .quick-chapters {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.academic .quick-chapters summary {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.academic .quick-chapters summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 20px;
+  line-height: 1;
+}
+.academic .quick-chapters[open] summary::after {
+  content: "−";
+}
+.academic .quick-chapters nav {
+  padding-bottom: 14px;
+}
+.academic .quick-chapters nav .text-button {
+  margin-top: 10px;
+}
+.academic .lesson-plate .quick-chapters {
+  margin: 0;
+  border-color: #ffffff40;
+  padding-inline: clamp(20px, 2vw, 30px);
+}
+.academic .lesson-plate .quick-chapters :is(.text-button, .record i) {
+  color: #ffdb94;
+}
+.academic .lesson-plate .quick-chapters .record {
+  border-color: #ffffff30;
+}
+.academic .lesson-plate .quick-chapters .record:hover {
+  background: #ffffff18;
+}
+.academic .mission-list strong {
+  background: #ffe3a6;
+  color: var(--ink);
+  font-size: 14px;
+}
+.academic .mission-list a {
+  font-size: 15px;
+  min-height: 43px;
+}
+.academic .mission-list .study-track {
+  margin: 17px 0 12px;
+}
+.academic .explore-subjects {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.academic .subject-tile {
+  position: relative;
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--tone) 15%, transparent);
+  border-radius: var(--radius);
+  padding: 16px 18px 18px;
+  color: var(--tone);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.academic .subject-tile .subject-art {
+  width: 82px;
+  margin: -3px 0 5px -9px;
+}
+.academic .subject-tile > i {
+  position: absolute;
+  right: 17px;
+  top: 16px;
+}
+.shell.academic .subject-tile h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--tone);
+}
+.shell.academic .subject-tile small {
+  color: var(--ink);
+  margin-block: 4px 12px;
+}
+.academic .subject-tile .study-track {
+  background: #ffffffbf;
+}
+.academic .suggestions .record,
+.academic .revision-tip .record {
+  justify-content: start;
+  gap: 12px;
+  margin-top: 0;
+}
+.academic .suggestions .record i:last-child,
+.academic .revision-tip .record i:last-child {
+  margin-left: auto;
+}
+.academic .suggestions .record span {
+  font-weight: 600;
+}
+.academic .suggestions .record:first-of-type,
+.academic .revision-tip .record:first-of-type {
+  margin-top: 10px;
+}
+.academic .study-graph {
+  position: relative;
+}
+.academic .graph-targets {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 165px;
+  display: flex;
+}
+.academic .graph-targets button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.academic .graph-targets span {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: white;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  z-index: 1;
+}
+.academic .graph-targets button:is(:hover, :focus-visible, :focus) {
+  background: color-mix(in srgb, var(--hue) 8%, transparent);
+}
+.academic .graph-targets button:is(:hover, :focus) span {
+  display: block;
+}
+.academic .graph-targets button:nth-child(-n + 2) span {
+  left: 0;
+  transform: none;
+}
+.academic .graph-targets button:nth-last-child(-n + 2) span {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+/* Scholar OS uses an agenda alongside a separate exam and revision column. */
+.academic .scholar-columns {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  align-items: start;
+}
+.academic .session-sheet {
+  background: white;
+  overflow: hidden;
+}
+.academic .session-lesson {
+  padding: clamp(18px, 2vw, 28px) clamp(18px, 2vw, 28px) 4px;
+  background: #e1e7fd;
+  border-top: 4px solid var(--hue);
+}
+.shell.academic .session-lesson h2 {
+  margin: 12px 0 6px;
+  font-size: clamp(24px, 2vw, 30px);
+  color: var(--navy);
+}
+.academic .session-lesson p {
+  color: #2c3851;
+  max-width: 60ch;
+  margin-bottom: 20px;
+}
+.academic .session-lesson .quick-chapters,
+.academic .session-lesson .quick-chapters .record {
+  border-color: #bdc7e8;
+}
+.shell.academic .agenda {
+  border: 0;
+  padding: clamp(18px, 2vw, 26px);
+}
+.academic .agenda > p {
+  margin: 4px 0 14px;
+}
+.academic .agenda .plan-task {
+  background: var(--paper);
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.academic .agenda .plan-task:has(:checked) {
+  background: var(--tint);
+}
+.academic .agenda .text-button {
+  margin-top: 14px;
+}
+.academic .agenda .row > i,
+.academic .exam-agenda .row > i {
+  color: var(--green);
+  font-size: 20px;
+}
+.academic .course-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(65px, 0.6fr);
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin-top: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.academic .course-line i {
+  color: var(--tone);
+  margin-right: 4px;
+}
+.academic .course-line span:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.academic .course-line .study-track {
+  flex: 1;
+}
+.academic .course-line span:last-child {
+  text-align: right;
+}
+.academic .course-line.column-key {
+  font-size: 14px;
+  color: var(--body);
+}
+.academic a.course-line:hover {
+  background: var(--paper);
+}
+.academic .mastery p {
+  margin-top: 6px;
+}
+.academic .exam-date {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.academic .exam-date time {
+  border-left: 3px solid var(--highlight);
+  background: #faf3e5;
+  padding: 8px;
+  flex: none;
+  color: #5c4118;
+  font-size: 14px;
+}
+.academic .exam-date:hover span {
+  text-decoration: underline;
+}
+.academic .exam-agenda .tools {
+  justify-content: space-between;
+}
+.academic .revision-tip > small {
+  display: block;
+  margin-top: 8px;
+}
+.academic .revision-tip > p {
+  margin-top: 8px;
+}
+.academic .neet-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: white;
+  padding: clamp(20px, 1.9vw, 30px);
+  --focus: #f5d996;
+}
+.academic .neet-banner .banner-content {
+  max-width: 81%;
+}
+.academic .neet-banner .subject-art {
+  position: absolute;
+  width: 215px;
+  right: -73px;
+  top: 0;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent 10%, black 55%);
+}
+.academic .neet-banner .study-label {
+  color: #f4d79a;
+}
+.shell.academic .neet-banner :is(h1, h2) {
+  color: white;
+  font-weight: 600;
+  line-height: 1.16;
+  margin: 10px 0 8px;
+  letter-spacing: -0.025em;
+}
+.shell.academic .neet-banner h2 {
+  font-size: clamp(23px, 1.95vw, 29px);
+}
+.shell.academic .neet-banner p {
+  color: #eff2ff;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.shell.academic .neet-banner small {
+  display: block;
+  color: #d3dcf9;
+  margin-top: 8px;
+}
+.shell.academic .neet-banner .btn {
+  background: white;
+  color: var(--navy);
+  margin-top: 18px;
+  padding: 9px 15px;
+}
+.shell.academic .neet-banner .btn:hover {
+  background: var(--tint);
+}
+.academic .neet-overview .banner-content {
+  max-width: min(660px, 73%);
+}
+.academic .neet-overview .subject-art {
+  width: 360px;
+  right: 0;
+}
+.academic .demo-disclosure {
+  color: var(--body);
+  font-size: 14px;
+  border-left: 3px solid var(--highlight);
+  padding-inline: 12px;
+}
+.academic .neet-navigation {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  background: white;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.academic .neet-navigation a {
+  border-radius: var(--control);
+  font-size: 14px;
+  padding: 8px 10px;
+  color: var(--body);
+  font-weight: 600;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.academic .neet-navigation a:hover {
+  background: var(--tint);
+  color: var(--green);
+}
+.academic .neet-navigation a[aria-current] {
+  color: white;
+  background: var(--hue);
+}
+.academic .subject-summary {
+  flex: 1;
+  min-width: 0;
+}
+.academic .subject-summary small {
+  display: block;
+}
+.academic .neet-subject .meter span {
+  font-weight: 700;
+  color: var(--tone);
+  font-size: 16px;
+}
+.academic .neet-subject + .neet-subject {
+  margin-top: 0;
+}
+.academic .neet-view {
+  animation: study-enter 0.21s ease-out;
+}
+
+/* One-time interaction feedback. Both reduced-motion settings also apply in base.css. */
+@keyframes study-enter {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes study-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes study-flip {
+  from {
+    transform: perspective(700px) rotateX(-30deg);
+  }
+  to {
+    transform: perspective(700px) rotateX(0);
+  }
+}
+@keyframes study-done {
+  from {
+    box-shadow: 0 0 0 4px var(--tint);
+  }
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.academic details[open] > :not(summary) {
+  animation: study-enter 0.18s ease-out;
+}
+.academic .flashcard strong,
+.academic .neet-view .reading,
+.academic .neet-view .flashcard {
+  animation: study-flip 0.24s ease-out;
+}
+.academic
+  :is(
+    .feedback,
+    .result-banner,
+    .plan-task:has(:checked),
+    .mission-list .finished i
+  ) {
+  animation: study-done 0.38s ease-out;
+}
+.academic .lesson-body .art,
+.academic .comic-panel .art,
+.academic .featured-art {
+  animation: study-reveal 0.42s ease-out;
+}
+@media (hover: hover) {
+  .academic .subject-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 14px #18202d14;
+  }
+  .shell.academic .subject-panel:hover {
+    box-shadow: 0 5px 16px #18202d12;
+  }
+}
+@media (max-width: 1120px) {
+  .academic .scholar-columns {
+    grid-template-columns: minmax(0, 1.25fr) minmax(284px, 1fr);
+  }
+  .academic .discovery-focus {
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  }
+  .academic .lesson-plate article {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  .academic .explore-subjects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .academic .subject-tile .subject-art {
+    float: right;
+    width: 68px;
+    margin: 0 20px 0 4px;
+  }
+  .academic .subject-tile .study-track {
+    clear: both;
+  }
+  .academic .course-line {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 65px;
+    gap: 6px;
+  }
+  .academic .course-line i {
+    display: none;
+  }
+}
+@media (max-width: 965px) {
+  .academic .scholar-columns,
+  .academic .discovery-focus,
+  .academic .discovery-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .academic .lesson-plate article {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .academic .home-column {
+    display: contents;
+  }
+  .academic .mastery {
+    order: 2;
+  }
+  .academic .scholar-columns .weekly {
+    order: 3;
+  }
+  .academic .neet-banner .subject-art {
+    width: 260px;
+    right: 0;
+  }
+  .academic .neet-banner .banner-content {
+    max-width: 70%;
+  }
+  .academic .neet-view .lesson-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .academic .tutor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .academic .bottom-nav a,
+  .academic .appbar .row {
+    min-width: 0;
+  }
+  .shell.academic .appbar .workspace-name {
+    font-size: 16px;
+  }
+  .shell.academic .metric-grid .metric {
+    padding: 12px;
+  }
+  .academic .study-home,
+  .academic .scholar-columns,
+  .academic .discovery-focus,
+  .academic .discovery-lower {
+    gap: 15px;
+  }
+}
+@media (max-width: 560px) {
+  .academic .lesson-plate article {
+    position: relative;
+    display: block;
+  }
+  .academic .lesson-plate article > div {
+    position: relative;
+    z-index: 1;
+  }
+  .academic .lesson-plate .subject-art {
+    position: absolute;
+    right: 5px;
+    bottom: 11px;
+    width: 32%;
+  }
+  .academic .lesson-plate .study-track {
+    max-width: 60%;
+  }
+  .academic .explore-subjects {
+    gap: 10px;
+  }
+  .academic .subject-tile {
+    padding: 14px;
+  }
+  .academic .subject-tile .subject-art {
+    float: none;
+    margin: 0 0 7px -5px;
+  }
+  .shell.academic .subject-tile h3 {
+    font-size: 16px;
+  }
+  .shell.academic .subject-tile small {
+    font-size: 13px;
+  }
+  .academic .neet-banner .subject-art {
+    width: 182px;
+    right: -57px;
+  }
+  .academic .neet-navigation a {
+    padding: 7px;
+  }
+  .academic .course-line {
+    font-size: 14px;
+  }
+  .academic .course-line .study-track {
+    display: none;
+  }
+  .academic .course-line.column-key {
+    font-size: 13px;
+  }
+  .academic .subject-panel .subject-art {
+    width: 68px;
+  }
+}
+@media (max-width: 375px) {
+  .academic .lesson-plate .subject-art {
+    display: none;
+  }
+  .academic .course-line.column-key {
+    font-size: 12px;
+  }
+  .academic .lesson-plate .study-track {
+    max-width: none;
+  }
+  .academic .subject-tile {
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academic .subject-tile:hover {
+    transform: none;
+  }
+}
+.reduce-motion .academic .subject-tile:hover {
+  transform: none;
+}

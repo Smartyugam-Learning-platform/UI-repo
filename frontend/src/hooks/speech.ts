@@ -11,7 +11,7 @@ type Recognizer = {
   onend: (() => void) | null;
   onerror: ((e: { error: string }) => void) | null;
 };
-export function useSpeech(captionFallback = false) {
+export function useSpeech(captionFallback = false, scholar = false) {
   const [speaking, S] = useState(false),
     [paused, P] = useState(false),
     [listening, L] = useState(false),
@@ -58,7 +58,9 @@ export function useSpeech(captionFallback = false) {
   }
   function present(
     text: string,
-    reason = "Momo is presenting the answer with captions.",
+    reason = scholar
+      ? "Follow the answer in the captions."
+      : "Momo is presenting the answer with captions.",
   ) {
     stop();
     const parts = phrases(text);
@@ -89,7 +91,9 @@ export function useSpeech(captionFallback = false) {
       if (captionFallback)
         present(
           text,
-          "Audio is unavailable. Momo is presenting with captions.",
+          scholar
+            ? "Audio is unavailable. Follow the captions instead."
+            : "Audio is unavailable. Momo is presenting with captions.",
         );
       else {
         stop();

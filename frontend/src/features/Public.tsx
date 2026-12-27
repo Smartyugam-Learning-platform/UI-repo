@@ -126,7 +126,7 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
           </Link>
           <div className="kicker">
             {sign
-              ? "STUDENT LOGIN · LKG TO CLASS 8"
+              ? "STUDENT LOGIN · LKG TO CLASS 12"
               : "GETTING STARTED · STEP " + (index + 1) + " OF " + steps.length}
           </div>
           {!sign && (

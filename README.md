@@ -1,6 +1,6 @@
-# Smartyugam · Little Explorers and Discovery Studio
+# Smartyugam · Student frontend
 
-This frontend covers the landing page, student login, signup and LKG through Class 8.
+This frontend covers the landing page, student login, signup and LKG through Class 12.
 Run these commands from the repository root with Node.js 22 and npm.
 
 ```sh
@@ -48,5 +48,11 @@ Return an ordered JSON array matching `Subject[]` in `shared/catalogue.ts`. For 
 Use stable, unique string IDs for subjects, lessons and questions. A subject may have an empty `lessons` array. Optional fields include lesson `lab` and `panels`, and subject `questions`. Each question has an `id`, prompt `q`, string array `choices`, zero-based `answer`, explanation `why` and optional `hint` and `unitId` (lesson ID). The local practice preview checks answers in the browser.
 
 The server response replaces all sample subjects. An empty array shows an empty class. Refresh happens on entry, window focus and every minute while visible. A failed load offers Retry. The local preview stores progress, notes, tutor history and results by profile, class and board. Tutor replies use lesson text. Live authentication, tutor responses, submitted scores and cross-device progress require the team's backend.
+
+## Classes 9–12
+
+Scholar OS lives in `frontend/classes-9-to-12/`. Keep the existing account and session services when merging. Extend the enrolment options and grade mapping to support `9` through `12`. The landing page preselects a grade for signup. The authenticated profile determines the dashboard, such as `/scholar/class-09/home`. Class 9 includes the visual lab and daily goals. Classes 10–12 include NEET preparation with sample content.
+
+Set `VITE_SCHOLAR_CATALOG_URL` to the published subject endpoint and restart Vite. The read uses `grade` and `board` and accepts the array above. Lessons may include a `chapter` string. Optional questions use `q`, `choices`, zero-based `answer` and `why`. See `classes-9-to-12/shared/Catalogue.tsx` for the exact shape. Without the setting, the app uses sample data. School progress, local tutoring and demo scoring are frontend features. The team’s authenticated services should own student records and verified grading.
 
 Run `npm run lint` and `npm run build` from `frontend/` before delivery.

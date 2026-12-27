@@ -19,6 +19,29 @@ export const pages: Record<World, Record<string, string>> = {
     progress: "My progress",
   },
 };
+export const scholarPages: Record<string, string> = {
+  home: "Home",
+  subjects: "Subjects",
+  notes: "Notes",
+  neet: "NEET Preparation",
+  lab: "Visual lab",
+  missions: "Daily goals",
+  curriculum: "Chapters",
+  lesson: "Lesson",
+  tutor: "AI tutor",
+  voice: "Voice learning",
+  comic: "Illustrated lessons",
+  videos: "Video library",
+  questions: "Question bank",
+  practice: "Practice",
+  exams: "Mock tests",
+  exam: "Mock examination",
+  results: "Exam results",
+  analytics: "Analytics",
+  revision: "Revision",
+  planner: "Study planner",
+  achievements: "Achievements",
+};
 export const demos = [
   { id: "lkg", name: "Mira", grade: "LKG", world: "explorers" },
   { id: "class3", name: "Leo", grade: "3", world: "explorers" },
@@ -27,12 +50,17 @@ export const demos = [
 export const boardNames = ["CBSE", "Tamil Nadu State Board"];
 export const gradeName = (s: string) => (/^[0-9]+$/.test(s) ? "Class " + s : s);
 export type Question = {
+  unitId?: string;
   q: string;
   choices: string[];
   answer: number;
   why: string;
+  accepted?: string[];
 };
 export type Topic = {
+  lessonKeys?: string[];
+  diagram?: "seed" | "Linear graph" | "Electric circuit";
+  formula?: string;
   name: string;
   place: string;
   icon: string;
@@ -167,6 +195,90 @@ export const topics: Topic[] = [
         ["The", "And", "Green"],
         2,
         "Green describes the colour of a leaf.",
+      ),
+    ],
+  },
+];
+export const scholarSubjects: Topic[] = [
+  {
+    name: "Physics",
+    place: "Circuit studio",
+    icon: "lightning-charge",
+    chapters: [
+      "Electric current",
+      "Potential difference",
+      "Resistance",
+      "Series circuits",
+      "Power and energy",
+      "Circuit practice",
+    ],
+    text: [
+      "Electric current is the rate of flow of charge. A current of one ampere transfers one coulomb each second.",
+      "Potential difference is energy transferred per unit charge. A battery supplies a potential difference across a circuit.",
+      "For an ohmic resistor at constant temperature, V = IR. With 6 V across 3 Ω, current is 2 A.",
+      "In a series circuit the current is the same in every component. Resistances add together.",
+      "Electric power is energy transferred per second. Use P = VI to connect power, voltage and current.",
+      "Calculate current first, then use it to find the power dissipated by a resistor.",
+    ],
+    questions: [
+      question(
+        "A 6 V battery drives a 3 Ω resistor. Find the current.",
+        ["0.5 A", "2 A", "18 A"],
+        1,
+        "I = V/R = 6/3 = 2 A.",
+      ),
+      question(
+        "Two 4 Ω resistors in series have a total resistance of …",
+        ["2 Ω", "4 Ω", "8 Ω"],
+        2,
+        "Series resistances add: 4 + 4 = 8 Ω.",
+      ),
+      question(
+        "A device draws 2 A at 6 V. What is its power?",
+        ["12 W", "3 W", "8 W"],
+        0,
+        "P = VI = 6 × 2 = 12 W.",
+      ),
+    ],
+  },
+  {
+    name: "Mathematics",
+    place: "Graph studio",
+    icon: "graph-up",
+    chapters: [
+      "Linear relationships",
+      "Reading axes",
+      "Slope",
+      "Intercepts",
+      "Graph a line",
+      "Graph practice",
+    ],
+    text: [
+      "A straight-line graph represents a constant rate of change. In y = mx + c, m is the slope and c the vertical intercept.",
+      "Plot the horizontal coordinate first, then the vertical coordinate.",
+      "Slope is the change in y divided by the change in x.",
+      "Set x to zero to find the vertical intercept.",
+      "Choose two x values and calculate their y values to draw a line.",
+      "Compare the steepness of lines by their slopes.",
+    ],
+    questions: [
+      question(
+        "What is the slope of y = 3x + 2?",
+        ["2", "3", "5"],
+        1,
+        "The coefficient of x is the slope.",
+      ),
+      question(
+        "At x = 0, y = 2x + 5 equals …",
+        ["0", "2", "5"],
+        2,
+        "Substitute zero for x.",
+      ),
+      question(
+        "When y = 2x, increasing x by 1 increases y by …",
+        ["2", "1", "4"],
+        0,
+        "The slope is two.",
       ),
     ],
   },

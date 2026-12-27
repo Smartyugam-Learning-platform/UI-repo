@@ -115,24 +115,56 @@ export function useLocal<T>(key: string, fallback: T): [T, (v: T) => void] {
   return [(values[key] ?? fallback) as T, (value: T) => set(key, value)];
 }
 export function useMine<T>(key: string, fallback: T) {
-  const { profile } = useStore();
-  return useLocal(profile.id + "." + key, fallback);
+  const { profile, set, values } = useStore();
+  const dates = (values[profile.id + ".lessonDates"] ?? {}) as Record<
+    string,
+    number
+  >;
+  const [value, save] = useLocal(profile.id + "." + key, fallback);
+  const update = (next: T) => {
+    save(next);
+    if (profile.world !== "scholar") return;
+    if (key === "completed" && Array.isArray(next) && Array.isArray(value)) {
+      const fresh = next.filter((k) => !value.includes(k));
+      if (fresh.length)
+        set(profile.id + ".lessonDates", {
+          ...dates,
+          ...Object.fromEntries(fresh.map((k) => [k, Date.now()])),
+        });
+    }
+    if (["completed", "attempts", "storyRead", "experiments"].includes(key))
+      set(profile.id + ".day." + key, new Date().toDateString());
+  };
+  return [value, update] as [T, (next: T) => void];
 }
-export function useLesson(world: World) {
+export const CourseContext = createContext<ReturnType<
+  typeof getCurriculum
+> | null>(null);
+export function useLesson(w: World | "scholar") {
   const { profile } = useStore();
-  const course = useMemo(() => getCurriculum(profile), [profile]);
-  const [selected, setId] = useMine("subject", course.ids[0]);
-  const [chapter, setChapter] = useMine("chapter", 0);
-  const id = course.ids.includes(selected) ? selected : course.ids[0];
+  const published = useContext(CourseContext);
+  const course = useMemo(
+    () => published ?? getCurriculum(profile),
+    [profile, published],
+  );
+  const [selected, setId] = useMine("subject", course.ids[0] ?? 0);
+  const [storedChapter, saveChapter] = useMine<number | string>("chapter", 0);
+  const id = course.ids.includes(selected) ? selected : (course.ids[0] ?? 0);
+  const topic = course.topics[id];
+  const chapter =
+    typeof storedChapter === "number"
+      ? storedChapter
+      : (topic?.lessonKeys?.indexOf(storedChapter) ?? 0);
   return {
     ...course,
-    world,
+    world: w,
     id,
-    chapter: course.topics[id].chapters[chapter] ? chapter : 0,
-    setChapter,
-    select: (i: number) => {
+    chapter: topic?.chapters[chapter] ? chapter : 0,
+    setChapter: (index: number) =>
+      saveChapter(topic?.lessonKeys?.[index] ?? index),
+    select: (i: number, index = 0) => {
       setId(i);
-      setChapter(0);
+      saveChapter(course.topics[i]?.lessonKeys?.[index] ?? index);
     },
   };
 }

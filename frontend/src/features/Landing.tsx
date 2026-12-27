@@ -37,7 +37,7 @@ const activities = [
 const faq = [
   [
     "Which classes and boards are available?",
-    "Little Explorers covers LKG to Class 5. Discovery Studio covers Classes 6 to 8. Choose " +
+    "Little Explorers covers LKG to Class 5. Discovery Studio covers Classes 6 to 8. Scholar OS covers Classes 9 to 12. Choose " +
       boardNames.join(" or ") +
       " during signup.",
   ],
@@ -94,7 +94,7 @@ function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <div className="hero-tag">
-            <I n="stars" /> LKG TO CLASS 8
+            <I n="stars" /> LKG TO CLASS 12
           </div>
           <h1>
             Learning is an
@@ -102,7 +102,8 @@ function Hero() {
             <em>adventure.</em>
           </h1>
           <p>
-            Read stories, try experiments and practise new skills with Momo.
+            Explore stories, try experiments and practise for exams at your
+            class level.
           </p>
           <div className="actions">
             <Btn to="/register">
@@ -179,6 +180,39 @@ function Classes() {
           <div className="class-links">
             {classes
               .filter((c) => c.world === "discovery")
+              .map(({ id, displayName }) => (
+                <Link key={id} to={"/register?class=" + id} className="chip">
+                  {displayName}
+                  <I n="arrow-up-right" />
+                </Link>
+              ))}
+          </div>
+        </div>
+      </section>
+      <section className="wrap class-picker scholar-picker">
+        <img
+          src={
+            new URL("../../classes-9-to-12/shared/ridge.svg", import.meta.url)
+              .href
+          }
+          alt=""
+          width="800"
+          height="320"
+        />
+        <div>
+          <div className="kicker">
+            <span className="dash" /> SCHOLAR OS
+          </div>
+          <h2>
+            Classes 9 to 12<span className="gold">.</span>
+          </h2>
+          <p>
+            Study by subject, ask the AI tutor, revise with flashcards and take
+            timed mock tests. NEET preparation is available from Class 10.
+          </p>
+          <div className="class-links">
+            {classes
+              .filter((c) => c.world === "scholar")
               .map(({ id, displayName }) => (
                 <Link key={id} to={"/register?class=" + id} className="chip">
                   {displayName}

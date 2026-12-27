@@ -7,7 +7,7 @@ export type Profile = {
   name: string;
   grade: Grade;
   board: string;
-  world: "explorers" | "discovery";
+  world: "explorers" | "discovery" | "scholar";
 };
 export type Registration = Pick<Profile, "name" | "grade" | "board"> & {
   preference: string;
@@ -44,6 +44,10 @@ export function demoProfiles(): Profile[] {
         { id: "class6", name: "Aarav", grade: "6" },
         { id: "class7", name: "Meera", grade: "7" },
         { id: "class8", name: "Isha", grade: "8" },
+        { id: "demo-class-09", name: "Nila", grade: "9" },
+        { id: "demo-class-10", name: "Kabir", grade: "10" },
+        { id: "demo-class-11", name: "Tara", grade: "11" },
+        { id: "class12", name: "Arun", grade: "12" },
       ] as const
     ).map((d) => ({ ...d, world: worldForGrade(d.grade) })),
   ].map((d) => ({ ...d, board: boardNames[0] }));

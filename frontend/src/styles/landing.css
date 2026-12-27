@@ -715,3 +715,39 @@ body:has(.momo-intro[open]) {
     transparent 96%
   );
 }
+
+.scholar-picker {
+  border-block-start: 1px solid var(--line);
+}
+.scholar-picker > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: 70% center;
+  border-radius: 16px;
+  max-width: 410px;
+  justify-self: center;
+}
+.public .scholar-picker .class-links .chip {
+  background: #102e39;
+  color: #fffefa;
+  min-height: 44px;
+  border-color: #102e39;
+}
+.public .scholar-picker .class-links .chip:hover {
+  background: #20525a;
+}
+.public .scholar-picker .class-links i {
+  color: #ffb966;
+}
+@media (max-width: 760px) {
+  .scholar-picker > img {
+    aspect-ratio: 2.5;
+    max-width: 360px;
+  }
+  .scholar-picker .class-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -10,6 +10,10 @@ import { routes as class5 } from "../../../lkg-to-5/class-05/routes";
 import { routes as class6 } from "../../../classes-6-to-8/class-06/routes";
 import { routes as class7 } from "../../../classes-6-to-8/class-07/routes";
 import { routes as class8 } from "../../../classes-6-to-8/class-08/routes";
+import { routes as class9 } from "../../../classes-9-to-12/class-09/routes";
+import { routes as class10 } from "../../../classes-9-to-12/class-10/routes";
+import { routes as class11 } from "../../../classes-9-to-12/class-11/routes";
+import { routes as class12 } from "../../../classes-9-to-12/class-12/routes";
 
 type ClassRoutes = {
   config: ClassConfig;
@@ -26,4 +30,8 @@ export const studentRoutes: ClassRoutes[] = [
   class6,
   class7,
   class8,
+  class9,
+  class10,
+  class11,
+  class12,
 ];
