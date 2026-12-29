@@ -1,0 +1,1256 @@
+/* Petrol and sandstone for the Classes 9–12 workspace. */
+.shell.academic.scholar {
+  --paper: #e6e4da;
+  --sc-canvas: var(--paper);
+  --sc-surface: #fffefa;
+  --sc-rail: #102e39;
+  --sc-active: #ffb966;
+  --sc-on-active: #192f36;
+  --ink: #172f38;
+  --navy: var(--ink);
+  --body: #50626a;
+  --hue: #19606a;
+  --green: var(--hue);
+  --tint: #e0efec;
+  --line: #d9ded7;
+  --sc-divider: #172f3825;
+  --sc-subtle: #f1f2ed;
+  --chart-alt: #a9581f;
+  --shadow: 0 1px 2px #102e3909, 0 5px 14px #102e3905;
+  --radius: 15px;
+  --control: 9px;
+  --sc-gap: clamp(16px, 1.6vw, 23px);
+  --sc-pad: clamp(18px, 1.7vw, 25px);
+  --sc-rule: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.shell.academic.scholar .sidebar .brand {
+  color: var(--sc-nav-text);
+}
+.shell.academic.scholar .sidebar .bookmark-logo {
+  background: #ffffff1f;
+  color: white;
+}
+.shell.academic.scholar .appbar {
+  min-height: 66px;
+  padding: 10px clamp(20px, 2.6vw, 44px);
+  background: var(--paper);
+  border-bottom-color: var(--sc-divider);
+}
+.shell.academic.scholar .appbar .workspace-name {
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.scholar .sch-board {
+  color: var(--body);
+  font-weight: 500;
+  font-size: 14px;
+  padding-left: 13px;
+  border-left: 1px solid var(--sc-divider);
+}
+
+.shell.academic.scholar .workspace-main {
+  max-width: 1370px;
+  padding: 24px clamp(20px, 2.6vw, 44px) 40px;
+}
+.shell.academic.scholar .page-guide {
+  margin-bottom: 12px;
+}
+.shell.academic.scholar .crumb {
+  margin: 0;
+  color: var(--body);
+  font-size: 13px;
+}
+.shell.academic.scholar .sample-label {
+  margin: 20px 0 0;
+  color: var(--body);
+  font-size: 12px;
+}
+.shell.academic.scholar .btn,
+.shell.academic.scholar .chip {
+  min-height: 44px;
+  justify-content: center;
+}
+.shell.academic.scholar .btn:not(.secondary):hover {
+  background: #10434b;
+}
+.shell.academic.scholar :is(button, a):focus-visible {
+  outline: 3px solid var(--hue);
+  outline-offset: 2px;
+}
+.shell.academic.scholar :is(.sidebar, .bottom-nav) :focus-visible {
+  outline-color: var(--sc-active);
+}
+.shell.academic.scholar .bottom-nav {
+  background: var(--sc-rail);
+  border-top-color: transparent;
+}
+.shell.academic.scholar .bottom-nav :is(a, button) {
+  color: #f1f6f7;
+  border-radius: 10px;
+}
+.scholar .sc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sc-gap);
+  min-width: 0;
+}
+.scholar :is(.sc-pair, .sc-links, .sc-search) > * {
+  min-width: 0;
+}
+.scholar :is(.sc-heading, .sc-panel > header, .sc-actions) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.shell.academic.scholar .sc-stack :is(h1, h2, p) {
+  margin: 0;
+}
+.shell.academic.scholar .sc-stack h1 {
+  font-size: clamp(26px, 2.3vw, 33px);
+  line-height: 1.21;
+}
+.shell.academic.scholar .sc-stack h2 {
+  font-size: 19px;
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.scholar .sc-heading > span,
+.scholar .sc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--body);
+  font-weight: 500;
+}
+.scholar .sc-link {
+  min-height: 40px;
+  font-weight: 650;
+  color: var(--green);
+  width: fit-content;
+}
+.scholar .sc-link:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.scholar .sc-link:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.scholar .sc-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.97fr) minmax(304px, 1fr);
+  gap: var(--sc-gap);
+}
+.scholar :is(.sc-panel, .sc-outline details) {
+  background: white;
+  border: var(--sc-rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.scholar .sc-panel {
+  padding: var(--sc-pad);
+}
+.scholar .sc-panel > header:first-child {
+  margin-top: -7px;
+}
+.scholar .sc-stack small {
+  display: block;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.45;
+  color: var(--body);
+}
+.scholar .sc-links a > i:last-child,
+.scholar .sc-row > i:last-child {
+  font-size: 13px;
+  color: var(--body);
+  margin-left: auto;
+}
+.scholar .sc-links {
+  display: grid;
+  gap: 0;
+  margin-top: 10px;
+}
+.scholar .sc-links a,
+.scholar .sc-row,
+.scholar .sc-outline :is(summary, .sc-chapter) {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 550;
+  min-height: 43px;
+  width: 100%;
+  border-radius: 7px;
+}
+.scholar .sc-links i:first-child,
+.scholar .sc-row i:first-child {
+  color: var(--hue);
+  font-size: 17px;
+}
+.scholar .sc-links a:hover,
+.scholar .sc-row:hover,
+.scholar .sc-outline :is(summary, .sc-chapter):hover {
+  color: var(--green);
+  background: var(--paper);
+}
+.scholar .sc-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 16px 0 9px;
+}
+.scholar .sc-metrics > div + div {
+  border-left: var(--sc-rule);
+  padding-left: 16px;
+}
+.scholar .sc-metrics b {
+  font-size: 29px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  display: block;
+  margin: 4px 0;
+}
+.scholar .sc-stats h2 + .study-graph {
+  margin-top: 18px;
+}
+.shell.academic.scholar .sc-stats > .sc-metrics + h2 {
+  margin-top: 26px;
+}
+.shell.academic.scholar .sc-panel > p {
+  font-size: 15px;
+  color: var(--body);
+  margin: 14px 0 18px;
+}
+.scholar .sc-select {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 100%;
+  color: var(--body);
+}
+.scholar .sc-select select {
+  width: auto;
+  min-width: 0;
+  max-width: min(350px, 65vw);
+  flex: 1;
+}
+.scholar .sc-search {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 16px;
+}
+.scholar .sc-search label {
+  display: grid;
+  gap: 7px;
+  color: var(--body);
+}
+.scholar .sc-search select,
+.scholar .sc-search input {
+  min-height: 46px;
+}
+.scholar .sc-row {
+  padding: 13px 8px;
+  border-top: var(--sc-rule);
+  border-radius: 0;
+  font-size: 16px;
+}
+.scholar h2 + .sc-row {
+  margin-top: 17px;
+}
+.scholar .sc-row small {
+  margin-top: 4px;
+}
+.scholar .sc-outline {
+  display: grid;
+  gap: 12px;
+}
+.scholar .sc-outline details {
+  padding-inline: 18px;
+}
+.scholar .sc-outline :is(summary, .sc-chapter) {
+  cursor: pointer;
+  min-height: 65px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.scholar .sc-outline :is(summary, .sc-chapter)::marker {
+  display: none;
+}
+.scholar .sc-outline :is(summary, .sc-chapter) span {
+  background: var(--tint);
+  color: var(--green);
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.scholar .sc-outline :is(summary, .sc-chapter) small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.scholar .sc-outline details[open] summary i {
+  transform: rotate(180deg);
+}
+.scholar .sc-outline .sc-row {
+  padding-left: 19px;
+}
+.scholar .sc-outline .sc-row span {
+  margin-right: auto;
+}
+.scholar .sc-outline .sc-row .bi-bookmark-fill {
+  font-size: 15px;
+  color: var(--hue);
+}
+.scholar .sc-reader {
+  align-items: start;
+}
+.scholar .sc-reader textarea {
+  width: 100%;
+  margin: 5px 0;
+  min-height: 110px;
+}
+.shell.academic.scholar .sc-panel h2 label {
+  font: inherit;
+}
+.shell.academic.scholar .sc-reading {
+  padding-inline: clamp(20px, 2.35vw, 36px);
+}
+.shell.academic.scholar .sc-reading h1 {
+  margin: 12px 0 16px;
+}
+.shell.academic.scholar .sc-reading .reading {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--ink);
+  white-space: pre-line;
+}
+.scholar .sc-reading .formula {
+  margin: 20px 0;
+}
+.scholar .sc-reading svg {
+  width: 100%;
+  max-height: 180px;
+}
+.scholar .sc-reading .sc-actions {
+  margin-top: 22px;
+}
+.scholar .sc-reading nav {
+  border-top: var(--sc-rule);
+  padding-top: 12px;
+  margin-bottom: -6px;
+}
+.scholar .sc-stack :is(input, select, textarea) {
+  border: 1px solid #c4ccc9;
+}
+@media (min-width: 761px) and (max-height: 790px) {
+  .shell.academic.scholar .sidebar {
+    padding-block: 11px;
+    gap: 4px;
+  }
+  .shell.academic.scholar .sidebar nav {
+    gap: 6px;
+  }
+  .shell.academic.scholar .sidebar .side-label {
+    margin-block: 5px;
+  }
+  .shell.academic.scholar .sidebar .brand {
+    margin-bottom: 6px;
+  }
+  .shell.academic.scholar .sidebar nav a,
+  .shell.academic.scholar:not(.compact) .sidebar > button {
+    min-height: 35px;
+    padding-block: 5px;
+  }
+  .shell.academic.scholar .workspace-main {
+    padding-top: 18px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .shell.academic.scholar .appbar .guide-trigger {
+    min-width: 0;
+  }
+  .scholar .sch-board {
+    display: none;
+  }
+  .scholar .sc-pair {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+@media (max-width: 920px) {
+  .scholar .sc-reader {
+    grid-template-columns: 100%;
+  }
+  .scholar .sc-reader > aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shell.academic.scholar .appbar .guide-trigger {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .shell.academic.scholar {
+    --sc-gap: 16px;
+    --sc-pad: 17px;
+    --radius: 14px;
+  }
+  .shell.academic.scholar .appbar {
+    padding: 8px 3%;
+    min-height: 60px;
+    gap: 6px;
+  }
+  .shell.academic.scholar .appbar :is(.icon, .profile-button) {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .shell.academic.scholar .bottom-nav {
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+  .shell.academic.scholar .appbar .workspace-name {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .shell.academic.scholar .workspace-main {
+    padding: 18px 4.4% calc(92px + env(safe-area-inset-bottom));
+  }
+  .shell.academic.scholar .sc-heading h1 {
+    font-size: 25px;
+  }
+  .scholar .sc-stack .sc-pair {
+    grid-template-columns: 100%;
+  }
+  .scholar .sc-pair {
+    grid-template-columns: 100%;
+  }
+  .scholar .sc-links a,
+  .scholar .sc-link,
+  .scholar .sc-stack .btn,
+  .scholar .sc-stack .chip {
+    min-height: 44px;
+  }
+  .scholar .sc-stack .sc-search {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .scholar .sc-search label:first-child {
+    grid-column: 1/-1;
+  }
+  .scholar .sc-search label:last-child {
+    grid-column: 1/-1;
+  }
+  .scholar .sc-outline details {
+    padding-inline: 12px;
+  }
+  .scholar .sc-outline .sc-row {
+    padding-left: 9px;
+  }
+  .shell.academic.scholar .bottom-nav :is(a, button) {
+    min-width: 0;
+    gap: 3px;
+    font-size: clamp(11px, 3.2vw, 13px);
+    padding-inline: 0;
+    font-weight: 600;
+  }
+  .scholar .sc-link,
+  .scholar .sc-heading > span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 560px) {
+  .scholar .sch-board {
+    display: none;
+  }
+  .scholar .sc-reader > aside {
+    display: flex;
+  }
+  .scholar .sc-heading .sc-select {
+    width: 100%;
+  }
+  .scholar .sc-select select {
+    width: 100%;
+    max-width: none;
+  }
+  .scholar .sc-reading > div.sc-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .scholar .sc-reading > div.sc-actions .btn {
+    grid-row: 1;
+  }
+  .scholar .sc-stack .sc-lesson-selector {
+    gap: 0;
+  }
+}
+@media (max-width: 345px) {
+  .shell.academic.scholar .appbar .row {
+    gap: 3px;
+  }
+  .scholar .sc-panel > header h2 {
+    font-size: 17px;
+  }
+}
+.scholar .sc-neet-select {
+  display: none;
+}
+.scholar .sc-sessions label {
+  min-width: 0;
+  max-width: 100%;
+}
+.scholar .sc-sessions select {
+  display: block;
+  max-width: 240px;
+}
+.scholar .tutor-context select {
+  width: 100%;
+}
+.shell.academic.scholar .tutor-grid .chat-log {
+  max-height: clamp(130px, 24vh, 270px);
+  overflow-y: auto;
+}
+.shell.academic.scholar .tutor-grid .chat-form .icon[aria-pressed="true"] {
+  background: var(--hue);
+  color: white;
+}
+.shell.academic.scholar
+  .tutor-grid
+  .tools:has(.text-button:disabled:only-child) {
+  display: none;
+}
+.shell.academic.scholar .tutor-grid .panel:has(.chat-form) {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+.shell.academic.scholar .tutor-grid .panel:has(.chat-form) > * {
+  margin: 0;
+}
+.shell.academic.scholar .tutor-grid .panel > small:empty {
+  display: none;
+}
+.shell.academic.scholar .tutor-grid .panel .tools {
+  gap: 8px;
+}
+.shell.academic.scholar .tutor-grid .panel .chip {
+  font-size: 14px;
+}
+.scholar .sc-metrics > div {
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .shell.academic.scholar .neet-navigation {
+    display: none;
+  }
+  .scholar .sc-neet-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .scholar .sc-neet-select select {
+    max-width: 60%;
+    width: 240px;
+  }
+}
+@media (max-width: 760px) {
+  .shell.academic.scholar .tutor-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .shell.academic.scholar .tutor-grid .tutor-context {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .scholar .tutor-grid .tutor-context :is(label, p, .kicker, small) {
+    grid-column: 1/-1;
+  }
+  .scholar .tutor-grid .tutor-context label {
+    order: -1;
+  }
+  .shell.academic.scholar .tutor-grid .tutor-context h2 {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 18px;
+  }
+  .shell.academic.scholar .tutor-grid .tutor-context p {
+    font-size: 14px;
+  }
+  .shell.academic.scholar .tutor-grid .tutor-context button {
+    grid-column: 2;
+    grid-row: 2;
+    padding-inline: 9px;
+  }
+  .shell.academic.scholar .tutor-grid .panel:has(.chat-form) {
+    gap: 10px;
+  }
+  .shell.academic.scholar .tutor-grid .chat-log {
+    max-height: 200px;
+  }
+  .shell.academic.scholar .tutor-grid .chat-form {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: end;
+    gap: 7px;
+  }
+  .shell.academic.scholar .tutor-grid .chat-form label {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .shell.academic.scholar .tutor-grid .chat-form :is(button, .icon) {
+    min-height: 44px;
+  }
+  .shell.academic.scholar .tutor-grid .chat-form button.icon {
+    grid-column: 2;
+  }
+  .shell.academic.scholar .tutor-grid .panel .tools {
+    gap: 6px 10px;
+  }
+  .scholar .sc-sessions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+  .scholar .sc-sessions select {
+    width: 100%;
+    padding-inline: 9px;
+  }
+  .shell.academic.scholar .assessment-grid .panel.stack {
+    gap: 12px;
+  }
+  .shell.academic.scholar .assessment-grid .panel h2 {
+    font-size: 19px;
+  }
+  .shell.academic.scholar .assessment-grid .choice {
+    min-height: 46px;
+  }
+}
+@media (max-height: 760px) and (min-width: 761px) {
+  .shell.academic.scholar .tutor-grid .panel:has(.chat-form) {
+    padding: 16px;
+    gap: 10px;
+  }
+  .shell.academic.scholar .tutor-grid .chat-log {
+    max-height: 130px;
+  }
+  .shell.academic.scholar .assessment-grid .panel.stack {
+    gap: 12px;
+  }
+  .shell.academic.scholar .assessment-grid .choice {
+    min-height: 46px;
+  }
+  .scholar .sc-reader > aside {
+    gap: 14px;
+  }
+  .scholar .sc-reader aside .sc-panel {
+    padding: 16px 18px;
+  }
+  .scholar .sc-reader textarea {
+    height: 94px;
+    min-height: 86px;
+  }
+  .scholar .sc-reader .sc-links a {
+    min-height: 39px;
+  }
+}
+
+.scholar .sc-outline .sc-chapter {
+  border: var(--sc-rule);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  background: white;
+}
+.scholar .sc-media-select {
+  display: none;
+}
+.shell.academic.scholar .lab-layout {
+  align-items: start;
+  grid-template-columns: minmax(225px, 0.8fr) minmax(0, 2fr);
+}
+.shell.academic.scholar .lab-layout > .panel {
+  padding: 18px;
+  gap: 12px;
+}
+.shell.academic.scholar .lab-layout > .panel:last-child {
+  display: flex;
+  flex-direction: column;
+}
+.shell.academic.scholar .lab-layout > .panel:last-child > * {
+  margin-block: 0;
+}
+.shell.academic.scholar .lab-layout > .panel:last-child > .art {
+  height: clamp(150px, calc(100dvh - 453px), 305px);
+  width: 100%;
+  object-fit: contain;
+  background: var(--paper);
+}
+.shell.academic.scholar .lab-layout .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.shell.academic.scholar .lab-layout .tools label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.shell.academic.scholar .lab-layout .tools label select {
+  width: auto;
+  margin: 0;
+}
+.shell.academic.scholar .lab-layout .tools .btn.secondary {
+  margin-left: auto;
+}
+.shell.academic.scholar .lab-layout .tools .btn {
+  padding-inline: 14px;
+}
+.shell.academic.scholar .lab-layout .record {
+  padding-inline: 8px;
+}
+@media (max-width: 1030px) {
+  .shell.academic.scholar .lab-layout {
+    grid-template-columns: 100%;
+  }
+  .shell.academic.scholar .lab-layout > .panel:first-child {
+    display: none;
+  }
+  .shell.academic.scholar .sc-media-select {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .scholar .sc-media-select select {
+    min-width: 0;
+    max-width: min(70%, 315px);
+    margin: 0;
+  }
+  .shell.academic.scholar .lab-layout > .panel:last-child > .art {
+    height: auto;
+    max-height: clamp(170px, calc(100dvh - 530px), 285px);
+  }
+}
+@media (max-width: 620px) {
+  .shell.academic.scholar .lab-layout > .panel {
+    padding: 15px;
+    gap: 10px;
+  }
+  .shell.academic.scholar .lab-layout .tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .shell.academic.scholar .lab-layout .tools label {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  .shell.academic.scholar .lab-layout .tools .btn.secondary {
+    grid-column: 1/-1;
+    width: 100%;
+    margin: 0;
+  }
+  .shell.academic.scholar .lab-layout .tools .btn {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell.academic.scholar .tutor-grid .chat-form label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .shell.academic.scholar .tutor-grid .chat-form input {
+    padding-inline: 10px;
+    width: 100%;
+  }
+  .shell.academic.scholar .tutor-grid .chat-form .btn {
+    padding-inline: 12px;
+  }
+  .shell.academic.scholar .tutor-grid .chat-form button.icon {
+    width: 43px;
+    height: 46px;
+  }
+  .shell.academic.scholar .tutor-grid .chat-form {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .shell.academic.scholar .tutor-grid .tutor-context p {
+    max-height: 125px;
+    overflow-y: auto;
+  }
+  .shell.academic.scholar .tutor-grid .panel .chat-log {
+    max-height: 155px;
+  }
+}
+
+body:has(.shell.scholar) {
+  min-width: 0;
+}
+@media (max-width: 345px) {
+  .shell.academic.scholar .appbar {
+    padding-inline: 7px;
+  }
+  .shell.academic.scholar .sc-stack h2 {
+    font-size: 17px;
+  }
+}
+/* Navigation and related study modes */
+.shell.academic.scholar .sidebar nav {
+  gap: 4px;
+  padding: 3px;
+  margin-inline: -3px;
+}
+.shell.academic.scholar .sidebar nav a {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 56px;
+  padding: 9px 10px;
+  line-height: 1.3;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--sc-nav-text);
+  border-radius: 12px;
+}
+.shell.academic.scholar .sidebar nav i {
+  font-size: 19px;
+  color: var(--sc-nav-icon);
+  width: 24px;
+  text-align: center;
+}
+.shell.academic.scholar .sidebar nav .current i {
+  color: var(--sc-rail);
+}
+.shell.academic.scholar .sidebar nav small,
+.shell.academic.scholar .sc-drawer small {
+  display: block;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--sc-nav-hint, var(--body));
+  line-height: 1.35;
+  margin-top: 3px;
+}
+.shell.academic.scholar .sidebar nav .current small {
+  color: var(--body);
+}
+.shell.academic.scholar.compact .sidebar nav a {
+  padding-inline: 0;
+  min-height: 46px;
+}
+
+.shell.academic.scholar .sc-drawer a {
+  min-height: 58px;
+}
+.shell.academic.scholar .workspace-main {
+  max-width: 1290px;
+}
+.shell.academic.scholar .appbar .guide-trigger {
+  min-width: 170px;
+  background: var(--sc-surface);
+  border-color: var(--sc-divider);
+  border-radius: 9px;
+}
+.shell.academic.scholar .appbar .icon:hover {
+  background: var(--sc-canvas);
+}
+.scholar .sc-views {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.shell.academic.scholar .sc-views h1 {
+  margin: 0;
+  line-height: 1.17;
+}
+.scholar .sc-views nav {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.scholar .sc-views nav a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 68px;
+  padding: 12px 18px;
+  border-radius: 13px;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.35;
+}
+.scholar .sc-views nav a i {
+  font-size: 21px;
+  color: var(--body);
+}
+.shell.academic.scholar .sc-views small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--body);
+}
+.scholar .sc-views nav a:hover {
+  border-color: var(--hue);
+}
+.scholar .sc-views nav a[aria-current] {
+  border-color: var(--hue);
+  color: var(--green);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 0.5px var(--hue);
+}
+.scholar .sc-views nav a[aria-current] i {
+  color: var(--hue);
+}
+.scholar .sc-mode-hint {
+  display: none;
+}
+.shell.scholar[data-screen="practice"] .sc-sessions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.shell.scholar[data-screen="practice"] .sc-sessions select {
+  margin: 0;
+}
+.shell.scholar[data-screen="practice"] .assessment-grid {
+  gap: 16px;
+}
+.shell.scholar[data-screen="practice"] .assessment-grid .panel {
+  padding: 18px;
+}
+.shell.scholar[data-screen="practice"] .assessment-grid .panel.stack {
+  gap: 11px;
+}
+.shell.scholar[data-screen="practice"] .assessment-grid .choice {
+  min-height: 47px;
+  padding-block: 9px;
+}
+.shell.scholar[data-screen="practice"] main > .stack {
+  gap: 13px;
+}
+.shell.scholar .sc-views ~ .stack > .sc-heading {
+  gap: 8px;
+}
+.shell.scholar .sc-views ~ .stack > .sc-heading h2 {
+  margin: 0;
+}
+@media (min-width: 761px) and (max-height: 735px) {
+  .shell.academic.scholar .sidebar nav {
+    gap: 2px;
+  }
+  .shell.academic.scholar .sidebar nav a {
+    min-height: 52px;
+    padding-block: 7px;
+  }
+  .shell.academic.scholar .sc-views {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .shell.scholar .sc-views nav a {
+    min-height: 60px;
+    padding-block: 8px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .shell.academic.scholar:not(.compact) {
+    --nav: 200px;
+  }
+  .shell.academic.scholar .sidebar nav a {
+    padding-inline: 9px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .shell.academic.scholar .sidebar nav small {
+    font-size: 11px;
+  }
+  .shell.academic.scholar .sidebar nav i {
+    width: 18px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 1050px) {
+  .scholar .sc-views nav a {
+    gap: 8px;
+    padding: 10px;
+    font-size: 15px;
+  }
+  .shell.academic.scholar .sc-views small {
+    font-size: 12px;
+  }
+  .shell.scholar[data-screen="practice"] .sc-sessions label {
+    display: grid;
+    gap: 4px;
+  }
+}
+@media (max-width: 900px) {
+  .shell.academic.scholar .sc-views {
+    gap: 11px;
+    margin-bottom: 14px;
+  }
+  .shell.academic.scholar .sc-views nav a {
+    justify-content: center;
+    text-align: center;
+    min-height: 48px;
+  }
+  .shell.academic.scholar .sc-views nav a small {
+    display: none;
+  }
+  .shell.academic.scholar .sc-mode-hint {
+    display: block;
+    font-size: 14px;
+    color: var(--body);
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .shell.academic.scholar .sc-views h1 {
+    font-size: 25px;
+  }
+  .scholar .sc-views nav {
+    gap: 6px;
+  }
+  .shell.academic.scholar .sc-views nav a {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    line-height: 1.2;
+    padding: 9px 3px;
+    min-height: 66px;
+    justify-content: flex-start;
+  }
+  .scholar .sc-views nav a i {
+    font-size: 18px;
+  }
+  .shell.scholar[data-screen="practice"] .sc-sessions {
+    gap: 8px;
+  }
+  .shell.scholar[data-screen="practice"] .sc-sessions label {
+    font-size: 14px;
+  }
+  .shell.scholar[data-screen="practice"] main > .stack > .row > h2 {
+    display: none;
+  }
+  .shell.scholar[data-screen="questions"] main > .stack > .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .shell.scholar[data-screen="questions"]
+    main
+    > .stack
+    > .tools
+    > :is(label, button) {
+    min-width: 0;
+    font-size: 14px;
+  }
+  .shell.scholar[data-screen="questions"]
+    main
+    > .stack
+    > .tools
+    :is(input, select) {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .shell.scholar[data-screen="questions"]
+    main
+    > .stack
+    > .tools
+    > label:nth-child(2) {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  .shell.scholar[data-screen="questions"] main > .stack > .tools > button {
+    grid-column: 1/-1;
+  }
+}
+/* Keep saving a question within reach of its text and answer choices. */
+.shell.academic.scholar .assessment-grid.sc-practice {
+  grid-template-columns: minmax(0, 1fr);
+}
+.shell.academic.scholar .sc-practice .panel.stack {
+  gap: 12px;
+  padding: 14px clamp(18px, 2vw, 30px) 20px;
+}
+.scholar .sc-question-number {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--body);
+  font-weight: 600;
+  font-size: 14px;
+}
+.scholar .sc-question-number .sc-save {
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  min-height: 44px;
+  padding-inline: 6px;
+  border-radius: 8px;
+}
+.scholar .sc-save:hover,
+.scholar .sc-save[aria-pressed="true"] {
+  background: var(--tint);
+}
+.shell.academic.scholar .sc-practice .panel > .stack {
+  gap: 10px;
+}
+.shell.academic.scholar .sc-practice .panel h2 {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .shell.academic.scholar .sc-practice .panel.stack {
+    padding: 8px 14px 16px;
+    gap: 9px;
+  }
+  .scholar .sc-question-number,
+  .scholar .sc-question-number .sc-save {
+    font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .scholar .sc-question-number .sc-save {
+    gap: 3px;
+    padding-inline: 0;
+  }
+  .scholar .sc-question-number,
+  .scholar .sc-question-number .sc-save {
+    font-size: 12px;
+  }
+}
+
+.shell.academic.scholar[data-screen] {
+  @media (min-width: 1051px) {
+    &:not(.compact) {
+      --nav: clamp(211px, 16.6vw, 238px);
+    }
+  }
+  & .sidebar {
+    background: var(--sc-rail);
+    --sc-nav-text: #f9fbfc;
+    --sc-nav-icon: #c5d5dc;
+    padding-block: 18px;
+    gap: 8px;
+  }
+  & .sidebar .brand {
+    margin-bottom: clamp(12px, 3.4vh, 36px);
+  }
+  & .sidebar .brand > span:last-child {
+    color: var(--sc-on-active);
+    background: var(--sc-active);
+  }
+  & .sidebar .bookmark-logo b:first-child {
+    background: var(--sc-active);
+  }
+  & .sidebar nav {
+    gap: clamp(3px, 1vh, 10px);
+  }
+  & .sidebar nav a small {
+    display: none;
+  }
+  & .sidebar nav a[data-tool],
+  & .sidebar > button {
+    color: #d8e2e6;
+    background: transparent;
+    font-weight: 500;
+    font-size: 15px;
+    min-height: 45px;
+    margin: 0;
+    gap: 13px;
+    border: 0;
+    border-radius: 9px;
+  }
+  &.compact .sidebar > button {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 0;
+    justify-content: center;
+  }
+  &.compact .sidebar nav {
+    scrollbar-width: thin;
+  }
+  & .sidebar nav a[data-tool]:not(.current):hover,
+  & .sidebar > button:hover {
+    color: white;
+    background: #ffffff14;
+  }
+  & .sidebar nav a[data-tool].current {
+    background: #ffffff19;
+    font-weight: 700;
+    color: #fff;
+  }
+  & .sidebar nav a.current i {
+    color: var(--sc-active);
+  }
+  & .bottom-nav :is(a, button).current {
+    color: var(--sc-active);
+    background: #ffffff13;
+  }
+  & .sidebar nav a:focus-visible {
+    outline-offset: -3px;
+  }
+  & .appbar {
+    --navy: var(--ink);
+    color: var(--ink);
+    background: var(--sc-canvas);
+    border-color: var(--sc-divider);
+  }
+  & .appbar .profile-button {
+    color: var(--ink);
+  }
+  & .appbar .avatar {
+    background: var(--sc-rail);
+    color: white;
+  }
+  & .appbar .notice-control b {
+    background: #eb7546;
+    border-color: var(--sc-canvas);
+  }
+  & .appbar .guide-trigger,
+  & .appbar .icon:hover {
+    color: var(--body);
+    background: var(--sc-surface);
+    border-color: var(--line);
+  }
+  & .appbar .guide-trigger {
+    border-radius: 9px;
+  }
+  & .sample-label {
+    color: var(--body);
+    margin: 18px 0 0;
+    font-size: 12px;
+  }
+  @media (min-width: 761px) {
+    &[data-screen="home"] .workspace-main {
+      max-width: 1350px;
+      padding-block: clamp(18px, 3.2vh, 34px) 32px;
+    }
+  }
+}

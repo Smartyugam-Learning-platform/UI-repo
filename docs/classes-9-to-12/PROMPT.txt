@@ -1,0 +1,11 @@
+Work on the Smartyugam Scholar OS backend integration for Classes 9, 10, 11 and 12 only. Read README.md, docs/CONTRACT.md, docs/classes-9-to-12/REPORT.md and the actual frontend/classes-9-to-12/ entry, routes and data types first. Treat the API paths in these documents as proposals.
+
+Inspect the authorized separate backend checkout, existing auth, models, migrations, conventions and API schema. Summarize the gaps and map existing routes to the UI. If that checkout is unavailable, provide the exact mapping and missing inputs and stop before creating server code. Do not create a second backend or duplicate shared services.
+
+Connect only Scholar OS for grades 9–12. Preserve its single practice hub, separate timed attempts, grade-specific lab/goals and NEET restrictions, and keep Momo out. Reuse shared authentication, catalogue and progress. Map notes, saved questions, planner, revision and analytics to stable owner-scoped records. Keep graded answers server-side, enforce deadlines and verify resume, timeout, duplicate submission, publication changes and access rules.
+
+Implement the scoped changes in the backend repository. Use existing shared interfaces and coordinate missing ones with their owners. Keep frontend adapters inside frontend/classes-9-to-12/. Propose shared-file edits separately. Preserve the current UI, earlier integrations and unrelated work. Do not add new screens, roles or unrelated features.
+
+Validate inputs, roles, ownership and board/class scope on the server. Keep credentials and answer keys private. Handle empty, loading, expired-session, retry and error states. Use safe, reversible migrations and isolated test data.
+
+Run relevant backend checks and frontend lint and build. Verify the flows and acceptance checks in the report. Return changed paths, route and payload mapping, environment variable names only, migration and rollback steps, results and remaining dependencies. Do not push, deploy, modify production data or claim unverified checks.
