@@ -1,0 +1,1069 @@
+/* A single heading row leaves the rest of the working area for the activity. */
+.ds[data-activity] {
+  --bar: 64px;
+  --dock: 0px;
+  --gutter: clamp(14px, 2.8dvh, 30px);
+  --panel: clamp(18px, 2vw, 34px);
+  --separation: clamp(12px, 2dvh, 22px);
+}
+.ds[data-activity] .ds-bar {
+  min-height: var(--bar);
+  padding-block: 8px;
+}
+.ds[data-activity] main {
+  padding-top: var(--gutter);
+  padding-bottom: calc(var(--gutter) + var(--dock));
+}
+.ds[data-activity] main > .ds-stack {
+  gap: var(--separation);
+  min-height: clamp(
+    0px,
+    calc(100dvh - var(--bar) - var(--dock) - 2 * var(--gutter)),
+    830px
+  );
+}
+.ds-activity-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 40px);
+}
+.ds-activity-header > div {
+  flex: 1;
+  min-width: 0;
+}
+.ds-activity-header h1 {
+  font-size: clamp(26px, 2.3vw, 34px);
+  color: #113c44;
+}
+.ds-activity-header p {
+  margin-top: 4px;
+  color: #345c62;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.ds-activity-header .ds-link {
+  flex-shrink: 0;
+  min-height: 44px;
+  border-radius: 13px;
+  padding: 8px 14px;
+  color: #14565a;
+  border: 1px solid #13474626;
+  background: #ffffffab;
+}
+.ds-activity-header .ds-link:hover {
+  background: #fff;
+  text-decoration: none;
+}
+.ds-sheet,
+.ds-lab {
+  display: grid;
+  grid-template-columns: minmax(245px, 33%) minmax(0, 1fr);
+  flex: 1 0 auto;
+  min-width: 0;
+}
+.ds-sheet {
+  border: 1px solid #c5e3df;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px #15576812;
+  background: #fff;
+}
+.ds-scene {
+  isolation: isolate;
+  display: flex;
+  position: relative;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-direction: column-reverse;
+  gap: 12px;
+  background: linear-gradient(156deg, #94dcd5, #bfeffc 57%, #88d7be);
+  border-radius: 23px 0 0 23px;
+  padding: clamp(20px, 2vw, 38px);
+  overflow: hidden;
+}
+.ds-scene .ds-sky {
+  position: absolute;
+  inset: auto -15% 0 auto;
+  width: 145%;
+  height: 72%;
+  z-index: -1;
+}
+.ds-scene .ds-guide {
+  width: 100%;
+  justify-content: center;
+}
+.ds-scene .ds-guide > .momo {
+  width: min(100%, 35dvh, 320px);
+}
+.ds-scene .ds-guide button {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 1;
+}
+.ds-guidance {
+  position: relative;
+  padding: 20px;
+  background: #ffffffed;
+  border-radius: 18px;
+  box-shadow: 0 5px 12px #1558510a;
+  width: 100%;
+}
+.ds-guidance::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 13px solid transparent;
+  border-top-color: #ffffffed;
+}
+.ds-guidance strong {
+  font-size: clamp(18px, 1.45vw, 24px);
+  color: #15474c;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  display: block;
+}
+.ds-guidance p {
+  margin-top: 8px;
+  line-height: 1.5;
+  color: #34575c;
+}
+.ds-scene.is-small .ds-guidance::after {
+  display: none;
+}
+.ds-scene.is-small .ds-guide {
+  height: 0;
+}
+.ds-sheet:has(.is-small) {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+}
+.ds-sheet .ds-scene.is-small {
+  flex-direction: row-reverse;
+  padding: 14px var(--panel);
+  border-radius: 23px 23px 0 0;
+  background: #def6ef;
+}
+.ds-scene.is-small .ds-sky {
+  display: none;
+}
+.ds-scene.is-small .ds-guide {
+  width: auto;
+}
+.ds-scene.is-small .ds-guide button {
+  position: static;
+}
+.ds-scene.is-small .ds-guidance {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+.ds-scene.is-small .ds-guidance strong {
+  font-size: 17px;
+}
+.ds-scene.is-small .ds-guidance p {
+  margin-top: 3px;
+}
+
+/* The conversation scrolls independently of the input and voice controls. */
+.ds-chat,
+.ds-quiz,
+.ds-player {
+  min-width: 0;
+  padding: var(--panel);
+  display: flex;
+  flex-direction: column;
+}
+.ds-chat {
+  gap: var(--separation);
+  padding-block: clamp(15px, 3dvh, 32px);
+}
+.ds-chat-head h2 {
+  font-size: 20px;
+}
+.ds-chat .ds-messages {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 110px;
+  padding: 2px 8px 2px 0;
+}
+.ds-messages p {
+  background: #edf4f9;
+  line-height: 1.55;
+}
+.ds-messages p:first-child {
+  color: white;
+  background: #116c67;
+}
+.ds-messages small {
+  color: #45626d;
+  font-size: 12px;
+}
+.ds-prompts {
+  display: grid;
+  gap: 14px;
+  margin: auto 0;
+}
+.ds-prompts h2 {
+  margin-bottom: 4px;
+}
+.ds-prompts button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f2f5ff;
+  font-weight: 650;
+  color: #244472;
+  border: 1px solid #d9e4fc;
+  min-height: clamp(60px, 9.5dvh, 88px);
+  border-radius: 16px;
+  padding: 10px 18px;
+  font-size: clamp(16px, 1.3vw, 19px);
+}
+.ds-prompts button:last-child {
+  background: #fff7e4;
+  border-color: #fae3b4;
+  color: #754912;
+}
+.ds-prompts button:hover {
+  border-color: currentColor;
+}
+.ds-prompts button .bi:first-child {
+  background: #dde7ff;
+  border-radius: 13px;
+  font-size: 21px;
+  color: #436bcd;
+  width: 42px;
+  height: 42px;
+}
+.ds-prompts button:last-child .bi:first-child {
+  background: #ffeab5;
+  color: #a6630d;
+}
+.ds-prompts button .bi:last-child {
+  margin-left: auto;
+}
+.has-turns .ds-prompts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  gap: 10px;
+}
+.has-turns .ds-prompts button {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 13px;
+  line-height: 1.3;
+  border-radius: 12px;
+}
+.has-turns .ds-prompts .bi:first-child {
+  display: none;
+}
+.ds-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  background: #fbfefd;
+  border: 1.5px solid #82b4b1;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px #12393509;
+}
+.ds-composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #0e95822b;
+}
+.ds .ds-composer input#ds-question {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  padding: 7px 11px;
+  min-height: 42px;
+}
+.ds .ds-composer input::placeholder {
+  color: #557178;
+}
+.ds-composer .ds-btn {
+  min-width: 46px;
+  min-height: 46px;
+}
+.ds-mic {
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: #ddf2ef;
+  color: var(--accent);
+  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+.ds-mic:hover {
+  background: #c9e7e3;
+}
+.ds-mic[aria-pressed="true"] {
+  background: #fae1db;
+  color: #9e3125;
+}
+.ds-audio {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-top: calc(5px - var(--separation));
+}
+.ds-quiz {
+  justify-content: space-between;
+  gap: clamp(10px, 2.2dvh, 22px);
+  padding-block: clamp(16px, 3.4dvh, 34px);
+}
+.ds-quiz-top .ds-meter {
+  margin-top: 6px;
+}
+.ds-quiz .ds-options {
+  gap: clamp(8px, 1.7dvh, 15px);
+}
+.ds-quiz .ds-options button {
+  min-height: clamp(52px, 8dvh, 74px);
+  font-size: 16px;
+  padding: 8px 14px;
+  background: #f8fbfd;
+}
+.ds-quiz .ds-options button:is(:hover, [aria-pressed="true"]) {
+  background: #e2f7ef;
+  border-color: var(--accent);
+}
+.ds-quiz-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+/* The visual and its controls share a panel. The diagram keeps its native
+   proportions so numbered cell markers stay aligned at every size. */
+.ds-lab {
+  grid-template-columns: minmax(0, 1fr) clamp(245px, 24vw, 320px);
+  gap: var(--space);
+}
+.ds-library {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 16px;
+  padding: clamp(14px, 1.5vw, 24px);
+  background: #ffffffeb;
+}
+.ds-library h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  color: #244d56;
+  margin: 0 10px 7px;
+}
+.ds-library button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: clamp(45px, 7dvh, 62px);
+  padding: 6px 10px;
+  border-radius: 13px;
+  line-height: 1.3;
+  color: #395763;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ds-library button:hover {
+  background: #edf7f6;
+}
+.ds-library button .bi:first-child {
+  width: 32px;
+  height: 32px;
+  background: #e6efff;
+  color: #3c62a8;
+  font-size: 17px;
+  border-radius: 10px;
+}
+.ds-library > div:nth-child(2) .bi:first-child {
+  background: #f9eccf;
+  color: #965713;
+}
+.ds-library button .bi:last-child {
+  margin-left: auto;
+  font-size: 14px;
+}
+.ds-library button[aria-pressed="true"] {
+  color: #005c55;
+  background: #d5f4ec;
+  font-weight: 700;
+}
+.ds-library button[aria-pressed="true"] .bi:first-child {
+  color: white;
+  background: #078477;
+}
+.ds-player {
+  grid-column: 1;
+  grid-row: 1;
+  gap: clamp(8px, 1.6dvh, 18px);
+  padding: clamp(16px, 2.75dvh, 30px) var(--panel);
+}
+.ds-player-head small {
+  font-weight: 650;
+  color: #116d60;
+}
+.ds-pick,
+.ds-narrow,
+.ds-short-question {
+  display: none;
+}
+.ds-stage-art {
+  container-type: size;
+  flex: 1 0 130px;
+  display: grid;
+  place-items: center;
+  background: #eef8f6;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #dcebe8;
+}
+.ds-stage-art > .ds-diagram {
+  width: min(100cqw, 188.67cqh);
+}
+.ds-stage-art > canvas {
+  width: min(100cqw, 223.2cqh);
+  height: auto;
+}
+.ds-lab-caption {
+  color: #244952;
+  line-height: 1.4;
+  font-weight: 550;
+  font-size: 15px;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+}
+.ds-playback {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ds-timeline {
+  flex: 1;
+  min-width: 0;
+}
+.ds-timeline .ds-between {
+  gap: 4px;
+  font-size: 14px;
+}
+.ds-timeline strong {
+  color: #146658;
+}
+.ds .ds-player input[type="range"] {
+  min-height: 32px;
+}
+.ds .ds-speed {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ds .ds-speed select,
+.ds .ds-pick select {
+  margin: 0;
+  padding: 7px 10px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.ds .ds-speed select {
+  width: auto;
+}
+.ds-parts,
+.ds-dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ds-parts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.ds-parts .ds-btn {
+  padding: 7px 4px;
+  font-size: 13px;
+}
+.ds-lab-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.ds-lab-bottom small {
+  flex: 1;
+  text-align: center;
+}
+@media (min-width: 1041px) and (max-height: 735px) {
+  .ds-rail {
+    gap: 16px;
+    padding-block: 17px 10px;
+  }
+  .ds-rail nav {
+    gap: 12px;
+  }
+  .ds-rail small {
+    margin-bottom: 3px;
+  }
+  .ds-rail nav a {
+    min-height: 42px;
+  }
+}
+@media (max-height: 700px) {
+  .ds[data-activity] {
+    --bar: 56px;
+    --gutter: 12px;
+    --separation: 10px;
+  }
+  .ds-scene .ds-guide > .momo {
+    width: min(100%, 31dvh);
+  }
+  .ds-quiz {
+    gap: 9px;
+    padding-block: 12px;
+  }
+  .ds-quiz-bottom {
+    padding-top: 8px;
+  }
+  .ds-quiz .ds-options {
+    gap: 7px;
+  }
+  .ds-library {
+    gap: 9px;
+    padding: 12px;
+  }
+  .ds-library button {
+    min-height: 42px;
+  }
+  .ds-library h2 {
+    margin-bottom: 3px;
+  }
+  .ds-player {
+    padding-block: 13px;
+    gap: 8px;
+  }
+  .ds-lab-bottom {
+    padding-top: 6px;
+  }
+}
+@media (max-width: 1310px) {
+  .ds-speed > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ds-playback {
+    gap: 10px;
+  }
+  .ds-playback .ds-btn {
+    padding-inline: 13px;
+  }
+  .ds-lab {
+    gap: 16px;
+  }
+}
+@media (max-width: 1180px) {
+  .ds-lab-bottom small {
+    font-size: 12px;
+  }
+  .ds-lab {
+    grid-template-columns: minmax(0, 1fr) 244px;
+  }
+  .ds-lab .ds-playback .ds-wide {
+    display: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  .ds[data-activity] {
+    --dock: calc(69px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 940px), (max-width: 1040px) and (max-height: 720px) {
+  .ds-lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ds-library,
+  .ds-player-head h2 {
+    display: none;
+  }
+  .ds-pick {
+    display: block;
+    flex: 1;
+  }
+  .ds .ds-pick select {
+    max-width: 360px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    border-color: #99cac5;
+  }
+}
+@media (max-width: 820px) {
+  .ds[data-activity] {
+    --gutter: 14px;
+    --separation: 12px;
+    --panel: 18px;
+  }
+  .ds-activity-header {
+    gap: 12px;
+  }
+  .ds-activity-header p {
+    font-size: 14px;
+  }
+  .ds-sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .ds-scene,
+  .ds-sheet .ds-scene.is-small {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: 23px 23px 0 0;
+    min-height: 70px;
+    background: linear-gradient(115deg, #a1e3d6, #d9f7f0 55%, #bef0fc);
+  }
+  .ds-scene .ds-sky {
+    width: 100%;
+    right: -10%;
+    height: 130%;
+    opacity: 0.35;
+  }
+  .ds-scene .ds-guide {
+    width: auto;
+  }
+  .ds-scene .ds-guide > .momo {
+    width: clamp(74px, 10dvh, 110px);
+  }
+  .ds-scene .ds-guide button {
+    bottom: auto;
+    top: 12px;
+    right: 12px;
+  }
+  .ds-scene.is-small .ds-guide button {
+    position: static;
+  }
+  .ds-guidance {
+    padding: 0 48px 0 0;
+    box-shadow: none;
+    background: none;
+  }
+  .ds-guidance strong {
+    font-size: 17px;
+  }
+  .ds-guidance p {
+    margin-top: 3px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .ds-guidance::after {
+    display: none;
+  }
+  .ds-chat,
+  .ds-quiz {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 620px) {
+  .ds[data-activity] {
+    --gutter: 12px;
+    --separation: 10px;
+    --bar: 58px;
+    --panel: 14px;
+  }
+  .ds[data-activity] main {
+    padding-inline: 12px;
+  }
+  .ds-activity-header {
+    gap: 8px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+  }
+  .ds-activity-header > .ds-link {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .ds-activity-header > .ds-link .bi {
+    font-size: 21px;
+  }
+  .ds-activity-header h1 {
+    font-size: 23px;
+    letter-spacing: -0.04em;
+  }
+  .ds-activity-header p {
+    font-size: 13px;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+  .ds-activity-header .ds-select select {
+    font-size: 14px;
+    padding: 5px 7px;
+    min-height: 44px;
+  }
+  .ds-sheet {
+    border-radius: 18px;
+  }
+  .ds-scene,
+  .ds-sheet .ds-scene.is-small {
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 17px 17px 0 0;
+  }
+  .ds-scene .ds-guide > .momo {
+    width: 68px;
+  }
+  .ds-scene .ds-guide button {
+    right: 9px;
+    top: 10px;
+    min-width: 36px;
+    height: 36px;
+  }
+  .ds-guidance {
+    padding-right: 36px;
+  }
+  .ds-guidance strong {
+    font-size: 16px;
+  }
+  .ds-guidance p {
+    font-size: 13px;
+  }
+  .ds-wide {
+    display: none;
+  }
+  .ds-narrow {
+    display: inline;
+  }
+  .ds-chat {
+    gap: 10px;
+    padding-block: 10px;
+  }
+  .ds-chat-head h2 {
+    font-size: 17px;
+  }
+  .ds-chat .ds-messages {
+    padding-right: 3px;
+    min-height: 90px;
+  }
+  .ds-chat .ds-messages p {
+    font-size: 14px;
+    max-width: 94%;
+    padding: 10px 12px;
+  }
+  .ds-prompts {
+    gap: 10px;
+  }
+  .ds-prompts button {
+    font-size: 15px;
+    padding: 10px;
+    gap: 9px;
+  }
+  .ds-prompts button .bi:first-child {
+    width: 34px;
+    height: 34px;
+  }
+  .has-turns .ds-prompts {
+    gap: 6px;
+  }
+  .has-turns .ds-prompts button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .has-turns .ds-prompts .bi,
+  .has-turns .ds-long-question {
+    display: none;
+  }
+  .has-turns .ds-short-question {
+    display: inline;
+  }
+  .ds-composer {
+    gap: 5px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+  .ds-composer .ds-btn,
+  .ds-composer .ds-mic {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 10px;
+  }
+  .ds .ds-composer input#ds-question {
+    padding-inline: 7px;
+  }
+  .ds-audio .ds-check,
+  .ds-audio .ds-link {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .ds-quiz {
+    gap: 10px;
+    padding-block: 8px 12px;
+  }
+  .ds-quiz .ds-between {
+    gap: 4px;
+  }
+  .ds-quiz-top .ds-meter {
+    margin-top: 1px;
+  }
+  .ds-quiz .ds-between:first-child {
+    font-size: 13px;
+  }
+  .ds-quiz .ds-between:first-child .ds-link {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .ds-quiz h2 {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .ds-quiz .ds-options {
+    gap: 8px;
+  }
+  .ds-quiz .ds-options button {
+    padding: 7px 10px;
+    font-size: 15px;
+    min-height: 48px;
+  }
+  .ds-quiz-bottom {
+    padding-top: 8px;
+  }
+  .ds-player {
+    padding: 13px var(--panel);
+    gap: 10px;
+  }
+  .ds-player-head {
+    gap: 8px;
+  }
+  .ds .ds-pick select {
+    padding-inline: 6px;
+    max-width: 100%;
+  }
+  .ds-stage-art {
+    flex-basis: 108px;
+  }
+  .ds-lab-caption {
+    font-size: 14px;
+  }
+  .ds-playback {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+  }
+  .ds-timeline {
+    grid-column: 1/-1;
+  }
+  .ds-timeline .ds-between {
+    font-size: 13px;
+  }
+  .ds-timeline small {
+    font-size: 12px;
+  }
+  .ds .ds-speed select {
+    width: 100%;
+  }
+  .ds-lab-bottom small {
+    display: none;
+  }
+  .ds-parts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ds-lab-bottom {
+    padding-top: 8px;
+  }
+}
+@media (max-width: 390px), (max-width: 820px) and (max-height: 720px) {
+  .ds[data-activity] {
+    --bar: 52px;
+    --gutter: 8px;
+    --panel: 11px;
+    --separation: 8px;
+  }
+  .ds[data-activity] .ds-bar {
+    padding-block: 6px;
+  }
+  .ds-activity-header h1 {
+    font-size: 20px;
+  }
+  .ds-activity-header p {
+    font-size: 12px;
+  }
+  .ds-activity-header .ds-select select {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+  .ds-scene .ds-guide > .momo {
+    width: 54px;
+  }
+  .ds-scene,
+  .ds-sheet .ds-scene.is-small {
+    padding: 8px;
+  }
+  .ds-guidance strong {
+    font-size: 15px;
+  }
+  .ds-guidance p {
+    font-size: 12px;
+  }
+  .ds-quiz {
+    gap: 6px;
+    padding-block: 4px 8px;
+  }
+  .ds-quiz h2 {
+    font-size: 17px;
+  }
+  .ds-quiz .ds-options {
+    gap: 5px;
+  }
+  .ds-quiz .ds-options button {
+    padding-block: 4px;
+    min-height: 44px;
+  }
+  .ds-quiz-bottom {
+    padding-top: 4px;
+  }
+  .ds-player {
+    padding-block: 9px;
+    gap: 6px;
+  }
+  .ds-player-head small {
+    font-size: 12px;
+  }
+  .ds-lab-caption {
+    font-size: 13px;
+  }
+  .ds-chat {
+    gap: 6px;
+    padding-block: 6px;
+  }
+  .ds-chat .ds-messages {
+    min-height: 76px;
+  }
+  .ds-audio .ds-check {
+    font-size: 12px;
+  }
+}
+@media (max-width: 620px) and (min-height: 750px) {
+  .ds-scene .ds-guide > .momo {
+    width: 80px;
+  }
+  .ds-quiz {
+    padding-block: 14px;
+  }
+  .ds-quiz .ds-options {
+    gap: 12px;
+  }
+  .ds-quiz .ds-options button {
+    min-height: clamp(52px, 7.5dvh, 68px);
+  }
+  .ds-quiz h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 350px), (max-height: 610px) and (max-width: 820px) {
+  .ds-scene .ds-suggestion {
+    display: none;
+  }
+  .ds-practice .ds-guidance strong {
+    display: none;
+  }
+  .ds-practice .ds-guidance p {
+    margin: 0;
+  }
+  .ds-chat .ds-messages {
+    min-height: 65px;
+  }
+  .ds-scene .ds-guide > .momo {
+    width: 48px;
+  }
+  .ds-scene {
+    min-height: 58px;
+    padding-block: 5px;
+  }
+  .ds-quiz-top .ds-meter {
+    margin-top: 0;
+  }
+}
+@media (max-width: 350px) {
+  .ds-quiz .ds-between:first-child .ds-link {
+    font-size: 0;
+    gap: 0;
+    min-width: 44px;
+  }
+  .ds-quiz .ds-between:first-child .bi {
+    font-size: 19px;
+  }
+  .ds-activity-header h1 {
+    font-size: 18px;
+  }
+  .ds[data-activity] main {
+    padding-inline: 8px;
+  }
+}
+
+/* Keep feedback adjacent to the answer controls on narrow displays. */
+@media (max-width: 820px) {
+  .ds-sheet.ds-practice {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 8px var(--panel);
+    gap: 8px;
+  }
+  .ds-practice .ds-quiz {
+    display: contents;
+  }
+  .ds-sheet.ds-practice .ds-scene {
+    order: 1;
+    border-radius: 13px;
+    justify-content: flex-start;
+    padding: 8px;
+    min-height: 60px;
+  }
+  .ds-practice .ds-quiz-bottom {
+    order: 2;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ds-practice .ds-scene .ds-guide > .momo {
+    width: clamp(46px, 7dvh, 68px);
+  }
+  .ds-practice .ds-guidance p {
+    margin-top: 1px;
+  }
+  .ds-practice .ds-guide button {
+    top: 8px;
+    right: 8px;
+  }
+}
+@media (max-width: 380px), (max-height: 640px) and (max-width: 820px) {
+  .ds-sheet.ds-practice {
+    gap: 5px;
+    padding-block: 4px;
+  }
+  .ds-practice .ds-quiz-top .ds-meter {
+    margin-top: 0;
+  }
+  .ds-practice .ds-scene .ds-guidance strong {
+    display: block;
+    font-size: 14px;
+  }
+  .ds-practice .ds-scene .ds-guidance p {
+    font-size: 12px;
+  }
+}

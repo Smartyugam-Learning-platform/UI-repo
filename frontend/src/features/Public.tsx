@@ -117,9 +117,11 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
       </header>
       <main id="main" className="onboard-grid">
         <aside>
-          {hasWorld("scholar") && !hasWorld("explorers")
-            ? <img src={ridge} alt="" width="100%" />
-            : <Art kind="island" label="LearnPlay learning island" />}
+          {hasWorld("scholar") && !hasWorld("explorers") ? (
+            <img src={ridge} alt="" width="100%" />
+          ) : (
+            <Art kind="island" label="LearnPlay learning island" />
+          )}
           <h2>Your next discovery awaits.</h2>
         </aside>
         <form className="panel onboard-form" onSubmit={submit}>
