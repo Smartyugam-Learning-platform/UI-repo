@@ -1,58 +1,44 @@
-# Smartyugam · Student frontend
+# Smartyugam • Four developer handoffs
 
-This frontend covers the landing page, student login, signup and LKG through Class 12.
-Run these commands from the repository root with Node.js 22 and npm.
+Choose your branch, then open its folder in `docs/`. Read `REPORT.md` or the Word copy and paste `PROMPT.txt` into your coding assistant with the authorized backend checkout available. See [the shared contract](docs/CONTRACT.md) first. This repo provides the frontend, with local demo data. The production backend lives separately.
+
+| Branch | Owns | Open in the browser |
+| --- | --- | --- |
+| `lkg-to-5` | Little Explorers and coordination with the existing sign-in owner | / |
+| `classes-6-to-8` | Discovery Studio | / |
+| `classes-9-to-12` | Scholar OS | / |
+| `admin` | Admin console, publishing and the shared catalogue endpoint | /admin/home |
+
+## Run one section
+
+Replace BRANCH with the exact name above. Start in a new directory outside your main checkout. Node 22 and npm are suitable.
 
 ```sh
-cd frontend
+git clone --single-branch --branch BRANCH https://github.com/Smartyugam-Learning-platform/UI-repo.git BRANCH
+cd BRANCH/frontend
 npm ci
 npm run dev
 ```
 
-Open the URL shown by Vite. The landing page at `/` is in `frontend/src/features/Landing.tsx`. Login and signup share `frontend/src/features/Public.tsx`.
+Use the local address Vite prints. Students can choose Log in and a demo student, or Sign up and complete the setup. Admin opens a local demonstration without credentials. From your clean section checkout, use `git pull --ff-only` for updates. Run `npm run lint` and `npm run build` before handoff.
 
-- **Log in** opens `/signin`. Select a saved or demo profile to go to its class dashboard.
-- **Sign up** opens `/register`. Choose a nickname, board, class and learning preference to open your class dashboard. Picking a class on the landing page preselects it during signup.
-- **Sign out** returns to the landing page. In Little Explorers, **Switch profile** opens login. Students with an active session go straight to their dashboard when they open `/`.
+## Combine safely
 
-Demo profiles and progress stay in the browser. The active session is scoped to one tab. Use sample data only.
+These four branches share a base that omits all section folders. **Never merge one partial branch into main.** A partial checkout intentionally lacks the other sections. Keep section work under `frontend/BRANCH/` and `docs/BRANCH/`. Coordinate any changes to shared files once. Keep backend code and migrations in the backend repository.
 
-## Connecting the backend
+The integrator can run the following in a fresh, full clone with all remote branches. Use a new integration branch name for each rehearsal.
 
-- Replace the local account and session operations in `frontend/src/services/auth.ts` with the team's API calls. The dashboard route comes from the student's grade.
-- Copy `frontend/.env.example` to `frontend/.env.local` for public configuration. Google sign-in needs a web client ID. The backend must verify Google credentials and issue sessions before production use. The API URL is reserved for that integration.
-- LKG through Class 5 pages live in `frontend/lkg-to-5/`. Shared sample lessons are supplied by `frontend/src/services/curriculum.ts`.
-
-## Classes 6–8
-
-When merging into the integrated application, preserve the existing authentication, session and landing-page integrations. Add the new class choices and route students by their enrolled grade.
-
-Each class has its own route and page files in `frontend/classes-6-to-8/class-06`, `class-07` or `class-08`. The components and catalogue adapter live in `frontend/classes-6-to-8/shared/`. Use the Class 6, 7 or 8 profile in **Log in**, or choose the class on the landing page and complete signup. The dashboard URL for Class 7 is `/discovery/class-07/home`.
-
-Leave `VITE_DISCOVERY_CATALOG_URL` unset to use the sample catalogue. To connect a published catalogue, set it in `frontend/.env.local` to your read endpoint and restart Vite. The frontend sends a GET with query parameters `grade` and `board`. Use a same-origin endpoint for cookie sessions. The server must authorise the student, filter by class and board, and return only published content. Do not put secrets in Vite variables.
-
-Return an ordered JSON array matching `Subject[]` in `shared/catalogue.ts`. For example, a new subject can start with one lesson.
-
-```json
-[
-  {
-    "id": "social-science",
-    "name": "Social Science",
-    "lessons": [
-      { "id": "maps-01", "title": "Reading a map", "text": "A map key explains its symbols." }
-    ]
-  }
-]
+```sh
+git fetch origin
+git switch -c integration/all-sections origin/lkg-to-5
+git merge --no-ff origin/classes-6-to-8
+git merge --no-ff origin/classes-9-to-12
+git merge --no-ff origin/admin
+git diff --stat origin/main...HEAD
+cd frontend
+npm ci
+npm run lint
+npm run build
 ```
 
-Use stable, unique string IDs for subjects, lessons and questions. A subject may have an empty `lessons` array. Optional fields include lesson `lab` and `panels`, and subject `questions`. Each question has an `id`, prompt `q`, string array `choices`, zero-based `answer`, explanation `why` and optional `hint` and `unitId` (lesson ID). The local practice preview checks answers in the browser.
-
-The server response replaces all sample subjects. An empty array shows an empty class. Refresh happens on entry, window focus and every minute while visible. A failed load offers Retry. The local preview stores progress, notes, tutor history and results by profile, class and board. Tutor replies use lesson text. Live authentication, tutor responses, submitted scores and cross-device progress require the team's backend.
-
-## Classes 9–12
-
-Scholar OS lives in `frontend/classes-9-to-12/`. Keep the existing account and session services when merging. Extend the enrolment options and grade mapping to support `9` through `12`. The landing page preselects a grade for signup. The authenticated profile determines the dashboard, such as `/scholar/class-09/home`. Class 9 includes the visual lab and daily goals. Classes 10–12 include NEET preparation with sample content.
-
-Set `VITE_SCHOLAR_CATALOG_URL` to the published subject endpoint and restart Vite. The read uses `grade` and `board` and accepts the array above. Lessons may include a `chapter` string. Optional questions use `q`, `choices`, zero-based `answer` and `why`. See `classes-9-to-12/shared/Catalogue.tsx` for the exact shape. Without the setting, the app uses sample data. School progress, local tutoring and demo scoring are frontend features. The team’s authenticated services should own student records and verified grading.
-
-Run `npm run lint` and `npm run build` from `frontend/` before delivery.
+Vite discovers each section entry, class config and route file automatically. Verify all 14 class choices, all four dashboards, real role checks, and the publish-to-student flow in staging. Reconcile any newer main changes there and review the full diff before proposing a single combined change. Keep deployments under team control.

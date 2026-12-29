@@ -9,7 +9,7 @@ import {
 import { Art } from "../art/Art";
 import { Brand, DictSelect, I } from "../components/ui";
 import { GoogleAuthButton } from "../components/GoogleAuthButton";
-import { classes } from "../curriculum/classes";
+import { classes, hasWorld, range, ridge } from "../curriculum/classes";
 import { boardNames, gradeName } from "../data/catalog";
 import { useSession } from "../store/local";
 import {
@@ -50,7 +50,7 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
   const [selected, pick] = useState(students[0].id);
   const [draft, save] = useState<Registration>({
     name: "",
-    grade: requestedClass?.grade ?? "LKG",
+    grade: requestedClass?.grade ?? classes[0].grade,
     board: boardNames[0],
     preference: preferences[0],
   });
@@ -117,7 +117,9 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
       </header>
       <main id="main" className="onboard-grid">
         <aside>
-          <Art kind="island" label="LearnPlay learning island" />
+          {hasWorld("scholar") && !hasWorld("explorers")
+            ? <img src={ridge} alt="" width="100%" />
+            : <Art kind="island" label="LearnPlay learning island" />}
           <h2>Your next discovery awaits.</h2>
         </aside>
         <form className="panel onboard-form" onSubmit={submit}>
@@ -126,7 +128,7 @@ export function Onboarding({ sign = false }: { sign?: boolean }) {
           </Link>
           <div className="kicker">
             {sign
-              ? "STUDENT LOGIN · LKG TO CLASS 12"
+              ? "STUDENT LOGIN · " + range.toUpperCase()
               : "GETTING STARTED · STEP " + (index + 1) + " OF " + steps.length}
           </div>
           {!sign && (

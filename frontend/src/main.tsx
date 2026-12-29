@@ -1,5 +1,6 @@
-import { Studio, titles } from "../classes-6-to-8/shared/Studio";
-import { startTransition, useEffect } from "react";
+import type { ComponentType } from "react";
+import type { StudentSection } from "./section";
+import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BrowserRouter,
@@ -7,36 +8,36 @@ import {
   Route,
   Routes,
   useLocation,
-  useNavigate,
   useParams,
 } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { Provider, useSession } from "./store/local";
-import { pages, scholarPages } from "./data/catalog";
 import { homeFor } from "./services/auth";
 import { Landing } from "./features/Landing";
 import { Onboarding } from "./features/Public";
 import { studentRoutes } from "./features/students/routes";
-import { Shell } from "./components/Shell";
 import "./styles/base.css";
 import "./styles/public.css";
 import "./styles/workspace.css";
 import "./styles/themes.css";
 import "./styles/dashboards.css";
 import "./styles/landing.css";
-import "../classes-9-to-12/shared/academic.css";
-import "../classes-9-to-12/shared/scholar.css";
-import {
-  ScholarCatalogue,
-  ScholarContent,
-} from "../classes-9-to-12/shared/Catalogue";
-import { ScholarShell } from "../classes-9-to-12/shared/ScholarShell";
+
+const sections = Object.values(
+  import.meta.glob<StudentSection>("../*/student.section.tsx", {
+    eager: true, import: "default",
+  }),
+);
+const AdminPage = Object.values(
+  import.meta.glob<ComponentType>("../*/admin.section.tsx", {
+    eager: true, import: "default",
+  }),
+)[0];
 
 function Workspace() {
   const { classId, page = "home" } = useParams();
   const { pathname, search, hash } = useLocation();
-  const navigate = useNavigate();
-  const { profile, logout } = useSession();
+  const { profile } = useSession();
   if (!profile) return <Navigate to="/signin" replace />;
   const entry = studentRoutes.find((r) => r.config.grade === profile.grade);
   if (!entry) return <Navigate to="/signin" replace />;
@@ -63,53 +64,30 @@ function Workspace() {
       />
     );
   const Page = entry.pages[page];
-  if (profile.world === "scholar")
-    return (
-      <ScholarCatalogue key={profile.id + profile.grade + profile.board}>
-        <ScholarShell p={page} features={entry.config.features}>
-          <ScholarContent page={page}>
-            <Page />
-          </ScholarContent>
-        </ScholarShell>
-      </ScholarCatalogue>
-    );
-  if (profile.world === "discovery")
-    return (
-      <Studio
-        key={profile.id + profile.grade + profile.board}
-        page={page}
-        onExit={() =>
-          startTransition(() => {
-            logout();
-            navigate("/", { replace: true });
-          })
-        }
-      >
-        <Page />
-      </Studio>
-    );
+  const Frame = sections.find((section) => section.world === profile.world)?.Frame;
+  if (!Frame) return <Navigate to="/signin" replace />;
   return (
-    <Shell key={profile.id} w={profile.world} p={page}>
+    <Frame key={profile.id + profile.grade + profile.board}
+      page={page} features={entry.config.features}>
       <Page />
-    </Shell>
+    </Frame>
   );
 }
 
 function App() {
   const { profile, values } = useSession();
   const { pathname, hash } = useLocation();
-  const home = profile ? homeFor(profile) : "/";
+  const home = profile ? homeFor(profile) : sections.length ? "/" : "/admin/home";
   useEffect(() => {
     const page = pathname.split("/").at(-1) || "";
     let title = "Sign up";
     if (pathname === "/") title = "LearnPlay AI";
     else if (page === "signin") title = "Sign in";
-    else if (pathname.startsWith("/scholar/"))
-      title = scholarPages[page] ?? "Scholar OS";
-    else if (pathname.startsWith("/discovery/"))
-      title = titles[page] ?? "Discovery Studio";
-    else if (Object.hasOwn(pages.explorers, page))
-      title = pages.explorers[page];
+    else if (pathname.startsWith("/admin/")) title = "Admin console";
+    else {
+      const section = sections.find((item) => item.world === pathname.split("/")[1]);
+      if (section) title = section.titles[page] ?? "LearnPlay AI";
+    }
     document.title = title + " · Smartyugam";
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
@@ -122,6 +100,8 @@ function App() {
         Skip to content
       </a>
       <Routes>
+        {AdminPage && <Route path="/admin/:page" element={<AdminPage />} />}
+        {sections.length > 0 && <>
         <Route
           path="/"
           element={profile ? <Navigate to={home} replace /> : <Landing />}
@@ -131,12 +111,11 @@ function App() {
         <Route path="/onboarding/:step" element={<Onboarding />} />
         <Route path="/login" element={<Navigate to="/signin" replace />} />
         <Route path="/signup" element={<Navigate to="/register" replace />} />
-        <Route path="/scholar/:classId/:page" element={<Workspace />} />
-        <Route path="/scholar/:page" element={<Workspace />} />
-        <Route path="/discovery/:classId/:page" element={<Workspace />} />
-        <Route path="/discovery/:page" element={<Workspace />} />
-        <Route path="/explorers/:classId/:page" element={<Workspace />} />
-        <Route path="/explorers/:page" element={<Workspace />} />
+        {sections.flatMap(({ world }) => [
+          <Route key={world} path={"/" + world + "/:classId/:page"} element={<Workspace />} />,
+          <Route key={world + "-short"} path={"/" + world + "/:page"} element={<Workspace />} />,
+        ])}
+        </>}
         <Route path="*" element={<Navigate to={home} replace />} />
       </Routes>
     </MotionConfig>

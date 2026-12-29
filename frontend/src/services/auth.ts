@@ -50,7 +50,7 @@ export function demoProfiles(): Profile[] {
         { id: "class12", name: "Arun", grade: "12" },
       ] as const
     ).map((d) => ({ ...d, world: worldForGrade(d.grade) })),
-  ].map((d) => ({ ...d, board: boardNames[0] }));
+  ].map((d) => ({ ...d, board: boardNames[0] })).filter((student) => classFor(student));
 }
 
 function students(includeGoogle: boolean) {

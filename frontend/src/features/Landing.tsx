@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import { Art } from "../art/Art";
 import { GardenBackdrop } from "../art/GardenBackdrop";
 import { Brand, Btn, I } from "../components/ui";
-import { classes } from "../curriculum/classes";
+import { classes, hasWorld, range, ridge } from "../curriculum/classes";
 import { boardNames } from "../data/catalog";
 import { Welcome } from "./Welcome";
 
+const primary = hasWorld("explorers");
 const activities = [
   {
     id: "stories",
@@ -37,7 +38,7 @@ const activities = [
 const faq = [
   [
     "Which classes and boards are available?",
-    "Little Explorers covers LKG to Class 5. Discovery Studio covers Classes 6 to 8. Scholar OS covers Classes 9 to 12. Choose " +
+    range + ". Choose " +
       boardNames.join(" or ") +
       " during signup.",
   ],
@@ -60,7 +61,7 @@ function Header() {
           <a href="#worlds">
             Classes <I n="chevron-down" size={11} />
           </a>
-          <a href="#activities">Activities</a>
+          {primary && <a href="#activities">Activities</a>}
           <a href="#faq">FAQs</a>
         </nav>
         <div className="nav-right">
@@ -94,7 +95,7 @@ function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <div className="hero-tag">
-            <I n="stars" /> LKG TO CLASS 12
+            <I n="stars" /> {range.toUpperCase()}
           </div>
           <h1>
             Learning is an
@@ -141,7 +142,7 @@ function Hero() {
 function Classes() {
   return (
     <div id="worlds">
-      <section className="wrap class-picker">
+      {hasWorld("explorers") && <section className="wrap class-picker">
         <Art kind="explorers" label="Momo waving in the garden" />
         <div>
           <div className="kicker">
@@ -163,8 +164,8 @@ function Classes() {
               ))}
           </div>
         </div>
-      </section>
-      <section className="wrap class-picker discovery-picker">
+      </section>}
+      {hasWorld("discovery") && <section className="wrap class-picker discovery-picker">
         <Momo variant="discovery" mood="greeting" />
         <div>
           <div className="kicker">
@@ -188,13 +189,10 @@ function Classes() {
               ))}
           </div>
         </div>
-      </section>
-      <section className="wrap class-picker scholar-picker">
+      </section>}
+      {hasWorld("scholar") && <section className="wrap class-picker scholar-picker">
         <img
-          src={
-            new URL("../../classes-9-to-12/shared/ridge.svg", import.meta.url)
-              .href
-          }
+          src={ridge}
           alt=""
           width="800"
           height="320"
@@ -221,7 +219,7 @@ function Classes() {
               ))}
           </div>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }
@@ -231,9 +229,9 @@ export function Landing() {
     <div className="public">
       <Header />
       <main id="main">
-        <Hero />
+        {primary && <Hero />}
         <Classes />
-        <section className="wrap public-section" id="activities">
+        {primary && <section className="wrap public-section" id="activities">
           <div className="kicker">
             <span className="dash" /> IN THE LEARNING VILLAGE
           </div>
@@ -255,7 +253,7 @@ export function Landing() {
               Log in or try a demo
             </Btn>
           </div>
-        </section>
+        </section>}
         <section className="wrap public-section faq" id="faq">
           <h2>Common questions</h2>
           {faq.map(([q, a]) => (
@@ -269,7 +267,7 @@ export function Landing() {
       <footer className="wrap">
         <Brand />
         <a href="#worlds">Classes</a>
-        <a href="#activities">Activities</a>
+        {primary && <a href="#activities">Activities</a>}
         <a href="#faq">FAQs</a>
         <Link to="/signin">Log in</Link>
         <Link to="/register">Sign up</Link>

@@ -6,7 +6,20 @@ import {
 import { classes } from "../curriculum/classes";
 import { primary } from "../curriculum/primary";
 import { english, science } from "../curriculum/discovery";
-import { units } from "../../classes-9-to-12/neet/data/units";
+type Unit = {
+  grade: string;
+  subject: string;
+  chapter: string;
+  title: string;
+  concept: string;
+  rule: string;
+  questions: Topic["questions"];
+};
+const units = Object.values(
+  import.meta.glob<Unit[]>("../../*/neet/data/units.ts", {
+    eager: true, import: "units",
+  }),
+).flat();
 import { extra } from "../curriculum/questions";
 
 import type { Grade } from "../curriculum/config";
