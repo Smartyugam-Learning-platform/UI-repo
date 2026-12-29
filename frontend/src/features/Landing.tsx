@@ -38,9 +38,7 @@ const activities = [
 const faq = [
   [
     "Which classes and boards are available?",
-    range + ". Choose " +
-      boardNames.join(" or ") +
-      " during signup.",
+    range + ". Choose " + boardNames.join(" or ") + " during signup.",
   ],
   [
     "Can I try a lesson before I sign up?",
@@ -142,84 +140,86 @@ function Hero() {
 function Classes() {
   return (
     <div id="worlds">
-      {hasWorld("explorers") && <section className="wrap class-picker">
-        <Art kind="explorers" label="Momo waving in the garden" />
-        <div>
-          <div className="kicker">
-            <span className="dash" /> LITTLE EXPLORERS
+      {hasWorld("explorers") && (
+        <section className="wrap class-picker">
+          <Art kind="explorers" label="Momo waving in the garden" />
+          <div>
+            <div className="kicker">
+              <span className="dash" /> LITTLE EXPLORERS
+            </div>
+            <h2>
+              LKG to Class 5<span className="gold">.</span>
+            </h2>
+            <p>
+              Pick a class to start signing up. You can change it during setup.
+            </p>
+            <div className="class-links">
+              {classes
+                .filter((c) => c.world === "explorers")
+                .map(({ id, displayName }) => (
+                  <Link key={id} to={"/register?class=" + id} className="chip">
+                    {displayName} <I n="arrow-up-right" />
+                  </Link>
+                ))}
+            </div>
           </div>
-          <h2>
-            LKG to Class 5<span className="gold">.</span>
-          </h2>
-          <p>
-            Pick a class to start signing up. You can change it during setup.
-          </p>
-          <div className="class-links">
-            {classes
-              .filter((c) => c.world === "explorers")
-              .map(({ id, displayName }) => (
-                <Link key={id} to={"/register?class=" + id} className="chip">
-                  {displayName} <I n="arrow-up-right" />
-                </Link>
-              ))}
+        </section>
+      )}
+      {hasWorld("discovery") && (
+        <section className="wrap class-picker discovery-picker">
+          <Momo variant="discovery" mood="greeting" />
+          <div>
+            <div className="kicker">
+              <span className="dash" /> DISCOVERY STUDIO
+            </div>
+            <h2>
+              Classes 6 to 8<span className="gold">.</span>
+            </h2>
+            <p>
+              Ask Momo about a lesson, try a visual experiment and practise at
+              your own pace.
+            </p>
+            <div className="class-links">
+              {classes
+                .filter((c) => c.world === "discovery")
+                .map(({ id, displayName }) => (
+                  <Link key={id} to={"/register?class=" + id} className="chip">
+                    {displayName}
+                    <I n="arrow-up-right" />
+                  </Link>
+                ))}
+            </div>
           </div>
-        </div>
-      </section>}
-      {hasWorld("discovery") && <section className="wrap class-picker discovery-picker">
-        <Momo variant="discovery" mood="greeting" />
-        <div>
-          <div className="kicker">
-            <span className="dash" /> DISCOVERY STUDIO
+        </section>
+      )}
+      {hasWorld("scholar") && (
+        <section className="wrap class-picker scholar-picker">
+          <img src={ridge} alt="" width="800" height="320" />
+          <div>
+            <div className="kicker">
+              <span className="dash" /> SCHOLAR OS
+            </div>
+            <h2>
+              Classes 9 to 12<span className="gold">.</span>
+            </h2>
+            <p>
+              Study by subject, ask the AI tutor, revise with flashcards and
+              take timed mock tests. NEET preparation is available from Class
+              10.
+            </p>
+            <div className="class-links">
+              {classes
+                .filter((c) => c.world === "scholar")
+                .map(({ id, displayName }) => (
+                  <Link key={id} to={"/register?class=" + id} className="chip">
+                    {displayName}
+                    <I n="arrow-up-right" />
+                  </Link>
+                ))}
+            </div>
           </div>
-          <h2>
-            Classes 6 to 8<span className="gold">.</span>
-          </h2>
-          <p>
-            Ask Momo about a lesson, try a visual experiment and practise at
-            your own pace.
-          </p>
-          <div className="class-links">
-            {classes
-              .filter((c) => c.world === "discovery")
-              .map(({ id, displayName }) => (
-                <Link key={id} to={"/register?class=" + id} className="chip">
-                  {displayName}
-                  <I n="arrow-up-right" />
-                </Link>
-              ))}
-          </div>
-        </div>
-      </section>}
-      {hasWorld("scholar") && <section className="wrap class-picker scholar-picker">
-        <img
-          src={ridge}
-          alt=""
-          width="800"
-          height="320"
-        />
-        <div>
-          <div className="kicker">
-            <span className="dash" /> SCHOLAR OS
-          </div>
-          <h2>
-            Classes 9 to 12<span className="gold">.</span>
-          </h2>
-          <p>
-            Study by subject, ask the AI tutor, revise with flashcards and take
-            timed mock tests. NEET preparation is available from Class 10.
-          </p>
-          <div className="class-links">
-            {classes
-              .filter((c) => c.world === "scholar")
-              .map(({ id, displayName }) => (
-                <Link key={id} to={"/register?class=" + id} className="chip">
-                  {displayName}
-                  <I n="arrow-up-right" />
-                </Link>
-              ))}
-          </div>
-        </div>
-      </section>}
+        </section>
+      )}
     </div>
   );
 }
@@ -231,29 +231,31 @@ export function Landing() {
       <main id="main">
         {primary && <Hero />}
         <Classes />
-        {primary && <section className="wrap public-section" id="activities">
-          <div className="kicker">
-            <span className="dash" /> IN THE LEARNING VILLAGE
-          </div>
-          <h2>More ways to understand.</h2>
-          <div className="three-grid">
-            {activities.map(({ id, icon, name, description }) => (
-              <article className="feature" key={id} id={id} tabIndex={-1}>
-                <I n={icon} />
-                <h3>{name}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-          <div className="actions">
-            <Btn to="/register">
-              Sign up <I n="arrow-right" />
-            </Btn>
-            <Btn secondary to="/signin">
-              Log in or try a demo
-            </Btn>
-          </div>
-        </section>}
+        {primary && (
+          <section className="wrap public-section" id="activities">
+            <div className="kicker">
+              <span className="dash" /> IN THE LEARNING VILLAGE
+            </div>
+            <h2>More ways to understand.</h2>
+            <div className="three-grid">
+              {activities.map(({ id, icon, name, description }) => (
+                <article className="feature" key={id} id={id} tabIndex={-1}>
+                  <I n={icon} />
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+            <div className="actions">
+              <Btn to="/register">
+                Sign up <I n="arrow-right" />
+              </Btn>
+              <Btn secondary to="/signin">
+                Log in or try a demo
+              </Btn>
+            </div>
+          </section>
+        )}
         <section className="wrap public-section faq" id="faq">
           <h2>Common questions</h2>
           {faq.map(([q, a]) => (

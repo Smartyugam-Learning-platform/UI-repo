@@ -5,8 +5,11 @@ const configs = import.meta.glob<ClassConfig>("../../*/*/class.config.ts", {
   eager: true,
   import: "config",
 });
-const rank = (grade: string) => grade === "LKG" ? -1 : grade === "UKG" ? 0 : Number(grade);
-export const classes = Object.values(configs).sort((a, b) => rank(a.grade) - rank(b.grade));
+const rank = (grade: string) =>
+  grade === "LKG" ? -1 : grade === "UKG" ? 0 : Number(grade);
+export const classes = Object.values(configs).sort(
+  (a, b) => rank(a.grade) - rank(b.grade),
+);
 
 export function hasWorld(world: ClassConfig["world"]) {
   return classes.some((entry) => entry.world === world);
@@ -17,6 +20,8 @@ export const range = classes.length
   : "";
 export const ridge = Object.values(
   import.meta.glob<string>("../../*/shared/ridge.svg", {
-    eager: true, import: "default", query: "?url",
+    eager: true,
+    import: "default",
+    query: "?url",
   }),
 )[0];

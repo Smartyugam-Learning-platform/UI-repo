@@ -25,12 +25,14 @@ import "./styles/landing.css";
 
 const sections = Object.values(
   import.meta.glob<StudentSection>("../*/student.section.tsx", {
-    eager: true, import: "default",
+    eager: true,
+    import: "default",
   }),
 );
 const AdminPage = Object.values(
   import.meta.glob<ComponentType>("../*/admin.section.tsx", {
-    eager: true, import: "default",
+    eager: true,
+    import: "default",
   }),
 )[0];
 
@@ -64,11 +66,16 @@ function Workspace() {
       />
     );
   const Page = entry.pages[page];
-  const Frame = sections.find((section) => section.world === profile.world)?.Frame;
+  const Frame = sections.find(
+    (section) => section.world === profile.world,
+  )?.Frame;
   if (!Frame) return <Navigate to="/signin" replace />;
   return (
-    <Frame key={profile.id + profile.grade + profile.board}
-      page={page} features={entry.config.features}>
+    <Frame
+      key={profile.id + profile.grade + profile.board}
+      page={page}
+      features={entry.config.features}
+    >
       <Page />
     </Frame>
   );
@@ -77,7 +84,11 @@ function Workspace() {
 function App() {
   const { profile, values } = useSession();
   const { pathname, hash } = useLocation();
-  const home = profile ? homeFor(profile) : sections.length ? "/" : "/admin/home";
+  const home = profile
+    ? homeFor(profile)
+    : sections.length
+      ? "/"
+      : "/admin/home";
   useEffect(() => {
     const page = pathname.split("/").at(-1) || "";
     let title = "Sign up";
@@ -85,7 +96,9 @@ function App() {
     else if (page === "signin") title = "Sign in";
     else if (pathname.startsWith("/admin/")) title = "Admin console";
     else {
-      const section = sections.find((item) => item.world === pathname.split("/")[1]);
+      const section = sections.find(
+        (item) => item.world === pathname.split("/")[1],
+      );
       if (section) title = section.titles[page] ?? "LearnPlay AI";
     }
     document.title = title + " · Smartyugam";
@@ -101,21 +114,34 @@ function App() {
       </a>
       <Routes>
         {AdminPage && <Route path="/admin/:page" element={<AdminPage />} />}
-        {sections.length > 0 && <>
-        <Route
-          path="/"
-          element={profile ? <Navigate to={home} replace /> : <Landing />}
-        />
-        <Route path="/signin" element={<Onboarding sign />} />
-        <Route path="/register" element={<Onboarding />} />
-        <Route path="/onboarding/:step" element={<Onboarding />} />
-        <Route path="/login" element={<Navigate to="/signin" replace />} />
-        <Route path="/signup" element={<Navigate to="/register" replace />} />
-        {sections.flatMap(({ world }) => [
-          <Route key={world} path={"/" + world + "/:classId/:page"} element={<Workspace />} />,
-          <Route key={world + "-short"} path={"/" + world + "/:page"} element={<Workspace />} />,
-        ])}
-        </>}
+        {sections.length > 0 && (
+          <>
+            <Route
+              path="/"
+              element={profile ? <Navigate to={home} replace /> : <Landing />}
+            />
+            <Route path="/signin" element={<Onboarding sign />} />
+            <Route path="/register" element={<Onboarding />} />
+            <Route path="/onboarding/:step" element={<Onboarding />} />
+            <Route path="/login" element={<Navigate to="/signin" replace />} />
+            <Route
+              path="/signup"
+              element={<Navigate to="/register" replace />}
+            />
+            {sections.flatMap(({ world }) => [
+              <Route
+                key={world}
+                path={"/" + world + "/:classId/:page"}
+                element={<Workspace />}
+              />,
+              <Route
+                key={world + "-short"}
+                path={"/" + world + "/:page"}
+                element={<Workspace />}
+              />,
+            ])}
+          </>
+        )}
         <Route path="*" element={<Navigate to={home} replace />} />
       </Routes>
     </MotionConfig>

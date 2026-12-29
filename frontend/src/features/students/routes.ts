@@ -7,6 +7,7 @@ type ClassRoutes = {
 };
 export const studentRoutes = Object.values(
   import.meta.glob<ClassRoutes>("../../../*/*/routes.tsx", {
-    eager: true, import: "routes",
+    eager: true,
+    import: "routes",
   }),
 );
