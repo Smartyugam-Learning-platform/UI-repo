@@ -17,7 +17,8 @@ type Unit = {
 };
 const units = Object.values(
   import.meta.glob<Unit[]>("../../*/neet/data/units.ts", {
-    eager: true, import: "units",
+    eager: true,
+    import: "units",
   }),
 ).flat();
 import { extra } from "../curriculum/questions";

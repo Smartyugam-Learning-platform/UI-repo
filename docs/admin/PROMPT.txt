@@ -1,0 +1,11 @@
+Work on the Smartyugam Admin console backend integration for Library and administration for all 14 grades only. Read README.md, docs/CONTRACT.md, docs/admin/REPORT.md and the actual frontend/admin/ entry, routes and data types first. Treat the API paths in these documents as proposals.
+
+Inspect the authorized separate backend checkout, existing auth, models, migrations, conventions and API schema. Summarize the gaps and map existing routes to the UI. If that checkout is unavailable, provide the exact mapping and missing inputs and stop before creating server code. Do not create a second backend or duplicate shared services.
+
+Connect only the Admin console and the shared published catalogue. Reuse the real staff session and enforce server-side admin authorization. Replace demo data, uploads and IndexedDB with scoped services and private file storage. Implement library, curriculum, material review, publication, snapshots, audit and the existing account and operations screens. Preserve the two upload kinds and validation. Verify restricted access, invalid transitions, retries, file handling and publication visibility for all three student groups.
+
+Implement the scoped changes in the backend repository. Use existing shared interfaces and coordinate missing ones with their owners. Keep frontend adapters inside frontend/admin/. Propose shared-file edits separately. Preserve the current UI, earlier integrations and unrelated work. Do not add new screens, roles or unrelated features.
+
+Validate inputs, roles, ownership and board/class scope on the server. Keep credentials and answer keys private. Handle empty, loading, expired-session, retry and error states. Use safe, reversible migrations and isolated test data.
+
+Run relevant backend checks and frontend lint and build. Verify the flows and acceptance checks in the report. Return changed paths, route and payload mapping, environment variable names only, migration and rollback steps, results and remaining dependencies. Do not push, deploy, modify production data or claim unverified checks.
